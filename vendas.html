@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minhas vendas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#f3eff8;font-family:Arial,sans-serif;color:#29213a}
+header{background:linear-gradient(120deg,#25123f,#7042a0);color:white;padding:22px;border-radius:14px}
+h1{margin:0;font-size:25px}
+main{max-width:850px;margin:20px auto}
+.card{background:white;padding:18px;margin:14px 0;border-radius:13px;box-shadow:0 3px 12px #00000010}
+.valor{font-size:27px;font-weight:bold;color:#4d2678}
+.item{border-top:1px solid #eee;padding:13px 0}
+button{border:0;border-radius:9px;padding:12px 17px;background:#7042a0;color:white;font-weight:bold;font-size:15px}
+.muted{color:#716b7a}
+</style>
+</head>
+<body>
+<header><h1>💰 Minhas vendas</h1><p>Vendas com pagamento confirmado</p></header>
+<main>
+<div class="card">
+<div class="muted">Total de vendas confirmadas</div>
+<div class="valor" id="total">Carregando...</div>
+<div id="quantidade" class="muted"></div>
+</div>
+<div id="lista" class="card">Buscando vendas...</div>
+<button onclick="location.href='painel.html'">Voltar ao painel</button>
+</main>
+<script>
+const dinheiro = v => (Number(v || 0) / 100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const confirmados = ['aprovado','aprovada','approved','paid','pago','paga','confirmado','confirmada'];
+
+async function carregar(){
+ const lista = document.getElementById('lista');
+ try{
+  const resposta = await fetch('/api/meus-pedidos');
+  if(resposta.status === 401){location.href='login.html';return}
+  if(!resposta.ok) throw new Error('Não foi possível consultar as vendas.');
+  const dados = await resposta.json();
+  const pedidos = dados.pedidos || [];
+  const vendas = pedidos.filter(p => confirmados.includes(String(p.pagamento_status || '').toLowerCase().trim()));
+  const total = vendas.reduce((s,p) => s + Number(p.total_centavos || 0),0);
+  document.getElementById('total').textContent = dinheiro(total);
+  document.getElementById('quantidade').textContent = vendas.length + (vendas.length === 1 ? ' venda confirmada' : ' vendas confirmadas');
+  lista.replaceChildren();
+  if(!vendas.length){lista.textContent='Ainda não há vendas com pagamento confirmado.';return}
+  const titulo=document.createElement('h2');
+  titulo.textContent='Vendas confirmadas';
+  lista.appendChild(titulo);
+  for(const p of vendas){
+   const card=document.createElement('div');card.className='item';
+   const cliente=document.createElement('strong');cliente.textContent=p.cliente_nome || 'Cliente';
+   const contato=document.createElement('p');contato.textContent='WhatsApp: '+(p.cliente_whatsapp || 'Não informado');
+   const itens=document.createElement('p');
+   itens.textContent=(p.itens || []).map(i => `${i.quantidade}x ${i.produto_nome}`).join(' • ');
+   const valor=document.createElement('strong');valor.textContent=dinheiro(p.total_centavos);
+   const data=document.createElement('p');data.className='muted';data.textContent=p.criado_em ? new Date(p.criado_em).toLocaleString('pt-BR') : '';
+   card.append(cliente,contato,itens,valor,data);lista.appendChild(card);
+  }
+ }catch(e){lista.textContent=e.message || 'Erro ao carregar vendas.';document.getElementById('total').textContent='—'}
+}
+carregar();
+</script>
+</body>
+</html>

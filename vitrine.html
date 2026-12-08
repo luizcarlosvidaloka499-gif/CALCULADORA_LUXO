@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Loja | Império dos Brasões</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f3f7;color:#292333}
+.capa{background:linear-gradient(135deg,#25123f,#7042a0);color:white;text-align:center;padding:38px 16px}
+.logo{width:82px;height:82px;border-radius:50%;background:#ffffff25;border:2px solid white;margin:auto;display:grid;place-items:center;font-size:35px}
+h1{margin:14px 0 6px;font-size:28px}
+.capa p{margin:0;color:#eee}
+.conteudo{max-width:950px;margin:auto;padding:22px 15px}
+h2{font-size:22px}
+.busca{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.produtos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.produto{background:white;border-radius:14px;padding:12px;box-shadow:0 3px 12px #00000010}
+.foto{height:135px;border-radius:10px;background:#eee8f5;display:grid;place-items:center;font-size:42px}
+.produto h3{font-size:16px;margin:12px 0 6px}
+.preco{font-size:19px;font-weight:bold;color:#63349a}
+.comprar{width:100%;border:0;border-radius:9px;padding:12px;background:#63349a;color:white;font-weight:bold;margin-top:10px}
+.aviso{text-align:center;color:#777;font-size:13px;margin:25px 0}
+@media(min-width:650px){.produtos{grid-template-columns:repeat(3,minmax(0,1fr))}.foto{height:180px}}
+</style>
+</head>
+<body>
+<header class="capa">
+  <div class="logo">🏪</div>
+  <h1 id="nomeLoja">Minha Loja</h1>
+  <p id="descricaoLoja">Uma vitrine exclusiva para apresentar seus produtos</p>
+  <a id="linkCriarLoja" href="cadastro.html" style="display:inline-block;margin-top:20px;padding:14px 22px;background:white;color:#63349a;border-radius:10px;text-decoration:none;font-weight:bold">CRIAR MINHA LOJA</a>
+</header>
+
+<main class="conteudo">
+  <h2>Nossos produtos</h2>
+  <input class="busca" type="search" placeholder="Pesquisar produtos...">
+
+  <section class="produtos">
+    <article class="produto">
+      <div class="foto">📦</div>
+      <h3>Produto de exemplo</h3>
+      <div class="preco">R$ 0,00</div>
+      <button class="comprar" type="button">Comprar</button>
+    </article>
+  </section>
+
+  <p class="aviso" id="avisoLoja">Vitrine demonstrativa — Império dos Brasões</p>
+</main>
+
+<script>
+(async function() {
+  const slug = new URLSearchParams(location.search).get('loja');
+  if (!slug) return;
+
+  const nome = document.getElementById('nomeLoja');
+  const descricao = document.getElementById('descricaoLoja');
+  const aviso = document.getElementById('avisoLoja');
+  const lista = document.querySelector('.produtos');
+  const busca = document.querySelector('.busca');
+  const link = document.getElementById('linkCriarLoja');
+
+  link.hidden = true;
+
+  try {
+    const respostaLoja = await fetch('/api/loja/' + encodeURIComponent(slug));
+    if (!respostaLoja.ok) throw new Error('Loja não encontrada.');
+
+    const loja = await respostaLoja.json();
+    nome.textContent = loja.nome;
+    descricao.textContent = 'Loja de ' + loja.segmento;
+    document.title = loja.nome + ' | Minha Loja';
+
+    const respostaProdutos = await fetch(
+      '/api/loja/' + encodeURIComponent(slug) + '/produtos'
+    );
+    if (!respostaProdutos.ok) throw new Error('Não foi possível carregar os produtos.');
+
+    const dados = await respostaProdutos.json();
+    const produtos = dados.produtos || [];
+    lista.innerHTML = '';
+    lista.hidden = false;
+
+    function mostrarProdutos(filtro = '') {
+      lista.innerHTML = '';
+      const encontrados = produtos.filter(p =>
+        (p.nome + ' ' + (p.descricao || '')).toLowerCase().includes(filtro.toLowerCase())
+      );
+
+      encontrados.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'produto';
+
+        const foto = document.createElement('div');
+        foto.className = 'foto';
+
+        if (p.foto) {
+          const img = document.createElement('img');
+          img.src = p.foto;
+          img.alt = p.nome;
+          img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:10px';
+          img.onerror = () => { foto.textContent = '📦'; };
+          foto.appendChild(img);
+        } else {
+          foto.textContent = '📦';
+        }
+
+        const titulo = document.createElement('h3');
+        titulo.textContent = p.nome;
+
+        const detalhe = document.createElement('p');
+        detalhe.textContent = p.descricao || '';
+
+        const credito = document.createElement('small');
+        if (p.foto_credito || p.foto_licenca) {
+          credito.textContent = p.foto_credito || 'Crédito não informado';
+          card.appendChild(credito);
+
+          if (p.foto_licenca) {
+            const licenca = document.createElement('small');
+            licenca.textContent = 'Licença: ' + p.foto_licenca.toUpperCase();
+            card.appendChild(licenca);
+          }
+
+          if (p.foto_fonte) {
+            const fonte = document.createElement('a');
+            fonte.href = p.foto_fonte;
+            fonte.target = '_blank';
+            fonte.rel = 'noopener noreferrer';
+            fonte.textContent = 'Ver fonte original';
+            card.appendChild(fonte);
+          }
+        }
+
+        const preco = document.createElement('div');
+        preco.className = 'preco';
+        preco.textContent = (Number(p.preco_centavos) / 100).toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL'
+        });
+
+        const botao = document.createElement('button');
+        botao.className = 'comprar';
+        botao.type = 'button';
+        botao.textContent = 'COMPRAR';
+
+        botao.addEventListener('click', async () => {
+          const cliente_nome = prompt('Digite seu nome:');
+          if (!cliente_nome) return;
+
+          const cliente_whatsapp = prompt('Digite seu WhatsApp com DDD:');
+          if (!cliente_whatsapp) return;
+
+          const quantidade = Number(prompt('Quantidade desejada:', '1'));
+          if (!Number.isSafeInteger(quantidade) || quantidade < 1) {
+            alert('Quantidade inválida.');
+            return;
+          }
+
+          const escolha = prompt('Forma de pagamento:\n1 - PIX\n2 - Cartão');
+          if (escolha === null) return;
+
+          const forma_pagamento = escolha.trim() === '1' ? 'pix'
+            : escolha.trim() === '2' ? 'cartao' : '';
+
+          if (!forma_pagamento) {
+            alert('Escolha PIX ou cartão.');
+            return;
+          }
+
+          botao.disabled = true;
+          botao.textContent = 'REGISTRANDO...';
+
+          try {
+            const resposta = await fetch('/api/pedidos', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                slug,
+                cliente_nome,
+                cliente_whatsapp,
+                forma_pagamento,
+                itens: [{ produto_id: p.id, quantidade }]
+              })
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+              throw new Error(resultado.erro || 'Não foi possível registrar o pedido.');
+            }
+
+            const total = (resultado.total_centavos / 100).toLocaleString('pt-BR', {
+              style: 'currency',
+              currency: 'BRL'
+            });
+
+            alert('Pedido número ' + resultado.pedido_id +
+              ' registrado!\nTotal: ' + total +
+              '\nPagamento escolhido: ' +
+              (forma_pagamento === 'pix' ? 'PIX' : 'Cartão') +
+              '\nAguardando confirmação do pagamento.');
+          } catch (erro) {
+            alert(erro.message);
+          } finally {
+            botao.disabled = false;
+            botao.textContent = 'COMPRAR';
+          }
+        });
+
+        const elementos = [foto, titulo, detalhe];
+        if (credito.textContent) elementos.push(credito);
+        const licencaCard = card.querySelector('small:nth-of-type(2)');
+        if (licencaCard) elementos.push(licencaCard);
+        const fonteCard = card.querySelector('a');
+        if (fonteCard) elementos.push(fonteCard);
+        elementos.push(preco, botao);
+        card.append(...elementos);
+        lista.appendChild(card);
+      });
+
+      aviso.textContent = encontrados.length
+        ? encontrados.length + ' produto(s) disponível(is).'
+        : 'Nenhum produto encontrado nesta loja.';
+    }
+
+    mostrarProdutos();
+    busca.addEventListener('input', () => mostrarProdutos(busca.value));
+
+  } catch (erro) {
+    nome.textContent = 'Não foi possível carregar a vitrine';
+    descricao.textContent = 'Confira o endereço da loja.';
+    lista.hidden = true;
+    aviso.textContent = erro.message;
+  }
+})();
+</script>
+\n</body>
+</html>

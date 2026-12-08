@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+database/*.db
+database/*.db-*
+uploads/
+*.backup*
+*.log
+
+*.bak

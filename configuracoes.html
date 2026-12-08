@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurações</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#f3eff8;font-family:Arial,sans-serif;color:#29213a}
+header{background:linear-gradient(120deg,#25123f,#7042a0);color:white;padding:22px;border-radius:14px}
+h1{margin:0;font-size:25px}
+main{max-width:850px;margin:20px auto}
+.card{background:white;padding:18px;margin:14px 0;border-radius:13px;box-shadow:0 3px 12px #00000010}
+.linha{padding:10px 0;border-bottom:1px solid #eee}
+button{border:0;border-radius:9px;padding:12px 17px;background:#7042a0;color:white;font-weight:bold;font-size:15px}
+.muted{color:#716b7a}
+</style>
+</head>
+<body>
+<header><h1>⚙️ Configurações</h1><p>Informações da sua loja</p></header>
+<main>
+<div class="card">
+<h2>Dados da loja</h2>
+<div class="linha">Nome: <strong id="nome">Carregando...</strong></div>
+<div class="linha">Segmento: <strong id="segmento">—</strong></div>
+<div class="linha">Endereço da vitrine: <strong id="slug">—</strong></div>
+</div>
+<div class="card">
+<h2>Formas de recebimento</h2>
+<div class="linha">PIX: <strong id="pix">Consultando...</strong></div>
+<div class="linha">Cartão: <strong id="cartao">—</strong></div>
+<p class="muted">Esta tela é apenas informativa. Nenhuma configuração será alterada.</p>
+</div>
+<button onclick="location.href='painel.html'">Voltar ao painel</button>
+</main>
+<script>
+async function carregar(){
+ try{
+  const [lojaR,pagR]=await Promise.all([
+   fetch('/api/minha-loja'),
+   fetch('/api/configuracoes-pagamento')
+  ]);
+  if(lojaR.status===401||pagR.status===401){location.href='login.html';return}
+  if(!lojaR.ok||!pagR.ok)throw new Error();
+  const loja=await lojaR.json();
+  const pag=await pagR.json();
+  document.getElementById('nome').textContent=loja.nome||'Não informado';
+  document.getElementById('segmento').textContent=loja.segmento||'Não informado';
+  document.getElementById('slug').textContent=loja.slug||'Não informado';
+  document.getElementById('pix').textContent=pag.pix_ativo?'Ativo':'Desativado';
+  document.getElementById('cartao').textContent=pag.cartao_ativo?'Ativo':'Desativado';
+ }catch(e){
+  document.getElementById('nome').textContent='Não foi possível carregar';
+  document.getElementById('pix').textContent='Erro na consulta';
+ }
+}
+carregar();
+</script>
+</body>
+</html>

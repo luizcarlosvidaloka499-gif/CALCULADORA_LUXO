@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel do Lojista</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f3f7;color:#292333}
+header{background:linear-gradient(135deg,#25123f,#7042a0);color:white;padding:25px 18px;text-align:center}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px #00000010}
+h2{color:#63349a;margin-top:0}
+.acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+button{border:0;border-radius:10px;padding:15px;background:#63349a;color:white;font-weight:bold;width:100%;cursor:pointer}
+.campo{margin:14px 0}
+label{display:block;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+.linha{display:flex;align-items:center;gap:10px;margin:14px 0}
+.linha input{width:22px;height:22px}
+.linha label{margin:0}
+.secundario{background:#eee;color:#333}
+.aviso{font-size:13px;color:#777;text-align:center;line-height:1.5}
+.info{background:#f3eef9;padding:12px;border-radius:9px;font-size:14px;line-height:1.5}
+#mensagem{font-weight:bold;margin-top:12px}
+@media(max-width:480px){.acoes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🏪 Painel do Lojista</h1>
+<p>Administre sua loja virtual</p>
+</header>
+<main>
+<section class="card">
+<h2>Minha loja</h2>
+<p id="nomeLoja">Aguardando identificação da loja...</p>
+<p id="statusLoja">Carregando...</p>
+</section>
+
+<section class="card">
+<h2>Minha assinatura</h2>
+<p><strong>Mensalidade:</strong> R$ 30,00</p>
+<p><strong>Pagamento:</strong> PIX</p>
+<p><strong>Situação:</strong> <span id="statusAssinatura">Carregando...</span></p>
+<p><strong>Vencimento:</strong> <span id="vencimentoAssinatura">Ainda não definido</span></p>
+<button type="button" id="gerarPixAssinatura">Gerar PIX da mensalidade</button>
+<div id="pixAssinaturaResultado" style="display:none; margin-top:15px;">
+  <p><strong>PIX copia e cola:</strong></p>
+  <textarea id="codigoPixAssinatura" readonly rows="4" style="width:100%;"></textarea>
+  <button type="button" id="copiarPixAssinatura">Copiar código PIX</button>
+  <button type="button" id="verificarPixAssinatura">Já paguei — verificar pagamento</button>
+  <img id="qrPixAssinatura" alt="QR Code da assinatura" style="display:none; max-width:240px; width:100%; margin-top:12px;">
+  <p><a id="linkPixAssinatura" target="_blank" rel="noopener noreferrer" style="display:none;">Abrir pagamento</a></p>
+</div>
+<p class="info">Assinatura da plataforma: R$ 30,00 por mês, separada dos pagamentos dos clientes.</p>
+</section>
+
+<section class="card">
+<h2>💳 Formas de recebimento</h2>
+<p>Configure como sua loja deseja receber os pagamentos.</p>
+
+<div class="linha">
+<input type="checkbox" id="pixAtivo">
+<label for="pixAtivo">Aceitar pagamentos por PIX</label>
+</div>
+
+<div class="campo">
+<label for="pixTipo">Tipo da chave PIX</label>
+<select id="pixTipo">
+<option value="cpf">CPF</option>
+<option value="cnpj">CNPJ</option>
+<option value="email">E-mail</option>
+<option value="telefone">Telefone</option>
+<option value="aleatoria">Chave aleatória</option>
+</select>
+</div>
+
+<div class="campo">
+<label for="pixChave">Sua chave PIX</label>
+<input id="pixChave" maxlength="200" placeholder="Digite sua chave PIX">
+</div>
+
+<hr>
+
+<div class="linha">
+<input type="checkbox" id="cartaoAtivo">
+<label for="cartaoAtivo">Quero oferecer pagamento por cartão</label>
+</div>
+
+<div class="campo">
+<label for="cartaoProvedor">Nome do provedor de pagamento</label>
+<input id="cartaoProvedor" maxlength="80" placeholder="Ex.: provedor de pagamento">
+</div>
+
+<div class="campo">
+<label for="cartaoConta">Identificação da conta no provedor</label>
+<input id="cartaoConta" maxlength="150" placeholder="Identificação da sua conta">
+</div>
+
+<p class="info">
+A configuração do cartão será registrada, mas só ficará operacional após conectarmos um provedor seguro. Nunca informe aqui senha, código de acesso ou número de cartão.
+</p>
+
+<button type="button" id="salvarPagamento">💾 Salvar formas de recebimento</button>
+<p id="mensagem"></p>
+</section>
+
+<section class="card">
+<h2>Administração</h2>
+<div class="acoes">
+<button type="button" onclick="location.href='produtos.html'">📦 Cadastrar produtos</button>
+<button type="button" onclick="location.href='produtos.html#listaProdutos'">🛍️ Meus produtos</button>
+<button type="button" onclick="location.href='pedidos.html'">📋 Meus pedidos</button>
+<button type="button" onclick="window.location.assign('vendas.html')">💰 Minhas vendas</button>
+<button type="button" onclick="window.location.assign('relatorios.html')">📊 Relatórios</button>
+<button type="button" onclick="window.location.assign('configuracoes.html')">⚙️ Configurações</button>
+</div>
+</section>
+
+<p class="aviso">As funções de pagamento serão ativadas conforme as integrações seguras forem concluídas.</p>
+</main>
+
+<script>
+(async () => {
+  const nome = document.getElementById('nomeLoja');
+  const status = document.getElementById('statusLoja');
+  const mensagem = document.getElementById('mensagem');
+
+  try {
+    const resposta = await fetch('/api/minha-loja');
+    if (!resposta.ok) throw new Error('Erro ao carregar a loja: HTTP ' + resposta.status);
+    const loja = await resposta.json();
+    nome.textContent = loja.nome;
+    status.textContent = 'Segmento: ' + loja.segmento;
+    document.title = 'Painel - ' + loja.nome;
+
+    const configResposta = await fetch('/api/configuracoes-pagamento');
+    if (!configResposta.ok) throw new Error('Erro nas configurações de pagamento: HTTP ' + configResposta.status);
+    const config = await configResposta.json();
+
+    document.getElementById('pixAtivo').checked = !!config.pix_ativo;
+    document.getElementById('pixTipo').value = config.pix_tipo || 'cpf';
+    document.getElementById('pixChave').value = config.pix_chave || '';
+    document.getElementById('cartaoAtivo').checked = !!config.cartao_ativo;
+    document.getElementById('cartaoProvedor').value = config.cartao_provedor || '';
+    document.getElementById('cartaoConta').value = config.cartao_conta_id || '';
+  } catch (erro) {
+    nome.textContent = erro.message;
+    status.textContent = 'Envie esta mensagem para identificar a correção.';
+  }
+
+  try {
+    const r = await fetch('/api/minha-assinatura');
+    if (!r.ok) throw new Error('Consulta indisponível');
+    const a = await r.json();
+
+    const nomes = {
+      pendente: 'Aguardando primeiro pagamento',
+      ativa: 'Ativa',
+      atrasada: 'Em atraso',
+      suspensa: 'Suspensa'
+    };
+
+    document.getElementById('statusAssinatura').textContent =
+      nomes[a.status] || a.status;
+
+    if (a.vencimento_em) {
+      const data = new Date(a.vencimento_em + 'T00:00:00');
+      document.getElementById('vencimentoAssinatura').textContent =
+        Number.isNaN(data.getTime()) ? a.vencimento_em : data.toLocaleDateString('pt-BR');
+    }
+  } catch (erro) {
+    document.getElementById('statusAssinatura').textContent = 'Indisponível no momento';
+  }
+
+
+  document.getElementById('gerarPixAssinatura').addEventListener('click', async () => {
+    const botao = document.getElementById('gerarPixAssinatura');
+    const area = document.getElementById('pixAssinaturaResultado');
+    botao.disabled = true;
+    botao.textContent = 'Gerando PIX...';
+    try {
+      const resposta = await fetch('/api/assinatura/pix', { method: 'POST' });
+      const dados = await resposta.json();
+      if (!resposta.ok) throw new Error(dados.erro || 'Não foi possível gerar o PIX.');
+      document.getElementById('codigoPixAssinatura').value = dados.pix_copia_cola;
+      const qr = document.getElementById('qrPixAssinatura');
+      if (dados.qr_code_base64) {
+        qr.src = 'data:image/png;base64,' + dados.qr_code_base64;
+        qr.style.display = 'block';
+      }
+      const link = document.getElementById('linkPixAssinatura');
+      if (dados.ticket_url) {
+        link.href = dados.ticket_url;
+        link.style.display = 'inline';
+      }
+      area.style.display = 'block';
+      botao.textContent = 'PIX gerado';
+    } catch (erro) {
+      alert(erro.message);
+      botao.disabled = false;
+      botao.textContent = 'Gerar PIX da mensalidade';
+    }
+  });
+
+  document.getElementById('verificarPixAssinatura').addEventListener('click', async () => {
+    const botao = document.getElementById('verificarPixAssinatura');
+    botao.disabled = true;
+    botao.textContent = 'Consultando pagamento...';
+    try {
+      const resposta = await fetch('/api/assinatura/verificar', { method: 'POST' });
+      const dados = await resposta.json();
+      if (!resposta.ok) throw new Error(dados.erro || 'Não foi possível verificar o pagamento.');
+
+      if (dados.status === 'ativa') {
+        const consulta = await fetch('/api/minha-assinatura');
+        if (consulta.ok) {
+          const assinatura = await consulta.json();
+          document.getElementById('statusAssinatura').textContent = 'Ativa';
+          if (assinatura.vencimento_em) {
+            const data = new Date(assinatura.vencimento_em + 'T00:00:00');
+            document.getElementById('vencimentoAssinatura').textContent =
+              Number.isNaN(data.getTime()) ? assinatura.vencimento_em : data.toLocaleDateString('pt-BR');
+          }
+        }
+        botao.textContent = 'Pagamento confirmado';
+        alert('Pagamento confirmado! Sua assinatura está ativa.');
+      } else {
+        botao.textContent = 'Verificar novamente';
+        alert('O Mercado Pago ainda não confirmou o pagamento. Aguarde um pouco e tente novamente.');
+      }
+    } catch (erro) {
+      botao.textContent = 'Tentar verificar novamente';
+      alert(erro.message);
+    } finally {
+      botao.disabled = false;
+    }
+  });
+
+  document.getElementById('copiarPixAssinatura').addEventListener('click', async () => {
+    const campo = document.getElementById('codigoPixAssinatura');
+    try {
+      await navigator.clipboard.writeText(campo.value);
+      alert('Código PIX copiado!');
+    } catch {
+      campo.select();
+      document.execCommand('copy');
+      alert('Código PIX copiado!');
+    }
+  });
+
+  document.getElementById('salvarPagamento').addEventListener('click', async () => {
+    mensagem.textContent = 'Salvando...';
+
+    const dados = {
+      pix_ativo: document.getElementById('pixAtivo').checked,
+      pix_tipo: document.getElementById('pixTipo').value,
+      pix_chave: document.getElementById('pixChave').value.trim(),
+      cartao_ativo: document.getElementById('cartaoAtivo').checked,
+      cartao_provedor: document.getElementById('cartaoProvedor').value.trim(),
+      cartao_conta_id: document.getElementById('cartaoConta').value.trim()
+    };
+
+    try {
+      const resposta = await fetch('/api/configuracoes-pagamento', {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(dados)
+      });
+      const resultado = await resposta.json();
+      if (!resposta.ok) throw new Error(resultado.erro || 'Não foi possível salvar.');
+      mensagem.textContent = 'Configurações salvas com sucesso!';
+      mensagem.style.color = 'green';
+    } catch (erro) {
+      mensagem.textContent = erro.message;
+      mensagem.style.color = 'red';
+    }
+  });
+})();
+</script>
+</body>
+</html>

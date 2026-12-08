@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar minha loja</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f2eff7;font-family:Arial,sans-serif;color:#292333}
+.container{max-width:520px;margin:25px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 5px 25px #0002}
+.topo{text-align:center;background:linear-gradient(135deg,#25123f,#7042a0);color:white;padding:25px;border-radius:14px}
+.topo h1{margin:10px 0;font-size:26px}
+.topo p{margin:0}
+h2{font-size:21px;margin-top:25px}
+label{display:block;font-weight:bold;margin:17px 0 7px}
+input,select{width:100%;padding:15px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:white}
+button{width:100%;padding:16px;margin-top:24px;border:0;border-radius:10px;background:#63349a;color:white;font-size:17px;font-weight:bold}
+button:disabled{opacity:.6}
+.info{text-align:center;font-size:13px;color:#777;margin-top:18px}
+#mensagem{text-align:center;font-weight:bold;margin-top:18px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="container">
+<header class="topo">
+<div style="font-size:40px">🏪</div>
+<h1>IMPÉRIO DOS BRASÕES</h1>
+<p>Crie sua própria loja virtual</p>
+</header>
+
+<h2>CADASTRO DO LOJISTA</h2>
+
+<form id="formCadastro">
+<label>Nome do responsável</label>
+<input id="nomeResponsavel" required maxlength="100" placeholder="Seu nome">
+
+<label>Nome da sua loja</label>
+<input id="nomeLoja" required maxlength="100" placeholder="Nome do comércio">
+
+<label>Segmento do comércio</label>
+<select id="segmento" required>
+<option value="">Escolha uma categoria</option>
+<option value="Hortifruti e alimentos">Hortifruti e alimentos</option>
+<option value="Cosméticos e perfumaria">Cosméticos e perfumaria</option>
+<option value="Roupas e acessórios">Roupas e acessórios</option>
+<option value="Eletrônicos e tecnologia">Eletrônicos e tecnologia</option>
+<option value="Material de construção">Material de construção</option>
+<option value="Assistência técnica">Assistência técnica</option>
+<option value="Outros segmentos">Outros segmentos</option>
+</select>
+
+<label>WhatsApp comercial</label>
+<input id="whatsapp" type="tel" maxlength="25" placeholder="Número comercial">
+
+<label>E-mail de acesso</label>
+<input id="email" type="email" required maxlength="254" placeholder="seuemail@exemplo.com">
+
+<label>Crie uma senha</label>
+<input id="senha" type="password" required minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres">
+
+<label>Confirme sua senha</label>
+<input id="confirmarSenha" type="password" required minlength="8" maxlength="72" placeholder="Digite a senha novamente">
+
+<label style="display:flex;gap:10px;align-items:flex-start;margin:18px 0;">
+  <input id="aceitouTermos" type="checkbox" required style="width:auto;margin-top:4px;">
+  <span>Li e aceito os <a href="termos.html" target="_blank">Termos de Uso e Contrato</a>.</span>
+</label>
+
+<button id="botaoCadastro" type="submit">CRIAR MINHA LOJA</button>
+</form>
+
+<p id="mensagem" role="status" aria-live="polite"></p>
+<p class="info">Cadastro demonstrativo em desenvolvimento. Use apenas dados fictícios durante os testes.</p>
+</main>
+
+<script>
+const form = document.getElementById('formCadastro');
+const botao = document.getElementById('botaoCadastro');
+const mensagem = document.getElementById('mensagem');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const senha = document.getElementById('senha').value;
+  const confirmarSenha = document.getElementById('confirmarSenha').value;
+
+  if (senha !== confirmarSenha) {
+    mensagem.textContent = 'As senhas não conferem.';
+    return;
+  }
+
+  botao.disabled = true;
+  botao.textContent = 'CRIANDO SUA LOJA...';
+  mensagem.textContent = '';
+
+  const dados = {
+    nomeResponsavel: document.getElementById('nomeResponsavel').value,
+    nomeLoja: document.getElementById('nomeLoja').value,
+    segmento: document.getElementById('segmento').value,
+    whatsapp: document.getElementById('whatsapp').value,
+    email: document.getElementById('email').value,
+    senha: senha,
+      aceitouTermos: document.getElementById('aceitouTermos').checked
+  };
+
+  try {
+    const resposta = await fetch('/api/cadastro', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(dados)
+    });
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok) {
+      throw new Error(resultado.erro || 'Não foi possível realizar o cadastro.');
+    }
+
+    mensagem.textContent = 'Cadastro realizado com sucesso! Identificador: ' + resultado.loja;
+    form.reset();
+  } catch (erro) {
+    mensagem.textContent = erro.message || 'Falha na conexão com o servidor.';
+  } finally {
+    botao.disabled = false;
+    botao.textContent = 'CRIAR MINHA LOJA';
+  }
+});
+</script>
+</body>
+</html>

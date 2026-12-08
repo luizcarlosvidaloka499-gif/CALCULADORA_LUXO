@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus pedidos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f3f7;color:#292333}
+header{background:linear-gradient(135deg,#25123f,#7042a0);color:white;padding:22px;text-align:center}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:white;padding:17px;border-radius:13px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
+button{border:0;border-radius:9px;padding:13px;background:#63349a;color:white;font-weight:bold;width:100%;margin:5px 0}
+.pedido{border:1px solid #ddd;border-radius:10px;padding:14px;margin:12px 0}
+.pedido h3{margin:0 0 10px;color:#63349a}
+.detalhe{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.status{font-weight:bold;color:#8050a5}
+.aviso{font-size:13px;color:#666;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>📋 Meus pedidos</h1>
+<p id="loja">Pedidos recebidos pela sua loja</p>
+</header>
+<main>
+<section class="card">
+<button id="som">🔔 Ativar som das notificações</button>
+<p class="aviso">A página verifica novos pedidos automaticamente. Mantenha-a aberta para receber os avisos.</p>
+<p id="mensagem">Carregando pedidos...</p>
+</section>
+<section class="card">
+<h2>Pedidos recebidos</h2>
+<div id="lista"></div>
+</section>
+<button onclick="location.href='painel.html'">Voltar ao painel</button>
+</main>
+<script>
+let audioContext = null;
+let somAtivo = false;
+let primeiroCarregamento = true;
+const pedidosConhecidos = new Map();
+
+function tocarSom(tipo) {
+  if (!somAtivo || !audioContext) return;
+  const notas = tipo === 'pago' ? [660, 880, 1100] : [880, 660];
+  notas.forEach((frequencia, i) => {
+    const inicio = audioContext.currentTime + i * 0.18;
+    const oscilador = audioContext.createOscillator();
+    const volume = audioContext.createGain();
+    oscilador.frequency.value = frequencia;
+    volume.gain.setValueAtTime(0.0001, inicio);
+    volume.gain.exponentialRampToValueAtTime(0.18, inicio + 0.025);
+    volume.gain.exponentialRampToValueAtTime(0.0001, inicio + 0.16);
+    oscilador.connect(volume);
+    volume.connect(audioContext.destination);
+    oscilador.start(inicio);
+    oscilador.stop(inicio + 0.17);
+  });
+}
+
+document.getElementById('som').addEventListener('click', async () => {
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error();
+    if (!audioContext) audioContext = new Audio();
+    await audioContext.resume();
+    somAtivo = !somAtivo;
+    document.getElementById('som').textContent = somAtivo
+      ? '🔕 Silenciar notificações'
+      : '🔔 Ativar som das notificações';
+    if (somAtivo) tocarSom('novo');
+  } catch {
+    document.getElementById('mensagem').textContent =
+      'Não foi possível ativar o som neste navegador.';
+  }
+});
+
+function escapar(valor) {
+  return String(valor ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function dinheiro(centavos) {
+  return (Number(centavos || 0) / 100).toLocaleString('pt-BR',
+    {style:'currency',currency:'BRL'});
+}
+
+function statusPagamento(valor) {
+  const s = String(valor || 'pendente').toLowerCase();
+  if (['pago','aprovado','approved','paid','confirmado'].includes(s))
+    return 'Pagamento confirmado';
+  return 'Aguardando pagamento';
+}
+
+async function carregarPedidos() {
+  try {
+    const resposta = await fetch('/api/meus-pedidos');
+    if (resposta.status === 401) {
+      document.getElementById('mensagem').textContent =
+        'Sua sessão terminou. Entre novamente na sua conta.';
+      return;
+    }
+    if (!resposta.ok) throw new Error();
+    const dados = await resposta.json();
+    const pedidos = dados.pedidos || [];
+    const lista = document.getElementById('lista');
+
+    for (const pedido of pedidos) {
+      const anterior = pedidosConhecidos.get(pedido.id);
+      const atual = String(pedido.pagamento_status || 'pendente').toLowerCase();
+      if (!primeiroCarregamento && anterior === undefined) tocarSom('novo');
+      if (anterior && !['pago','aprovado','approved','paid','confirmado'].includes(anterior)
+          && ['pago','aprovado','approved','paid','confirmado'].includes(atual)) {
+        tocarSom('pago');
+      }
+      pedidosConhecidos.set(pedido.id, atual);
+    }
+    primeiroCarregamento = false;
+
+    document.getElementById('mensagem').textContent =
+      pedidos.length ? pedidos.length + ' pedido(s) encontrado(s).' :
+      'Ainda não há pedidos para esta loja.';
+
+    if (!pedidos.length) {
+      lista.innerHTML = '<p>Nenhum pedido recebido ainda.</p>';
+      return;
+    }
+
+    lista.innerHTML = pedidos.map(p => {
+      const itens = (p.itens || []).map(i =>
+        '<div>• ' + escapar(i.produto_nome) + ' — ' +
+        escapar(i.quantidade) + ' un. × ' +
+        dinheiro(i.preco_unitario_centavos) + '</div>'
+      ).join('');
+      return '<article class="pedido">' +
+        '<h3>Pedido #' + escapar(p.id) + '</h3>' +
+        '<div class="detalhe"><b>Cliente:</b> ' + escapar(p.cliente_nome) +
+        '<br><b>WhatsApp:</b> ' + escapar(p.cliente_whatsapp) +
+        '<br><b>Produtos:</b><br>' + itens +
+        '<br><b>Total:</b> ' + dinheiro(p.total_centavos) +
+        '<br><b>Forma:</b> ' + (p.forma_pagamento === 'pix' ? 'PIX' : 'Cartão') +
+        '<br><b>Pagamento:</b> <span class="status">' +
+        statusPagamento(p.pagamento_status) + '</span>' +
+        '<br><b>Pedido:</b> ' + escapar(p.status) +
+        '</div></article>';
+    }).join('');
+  } catch {
+    document.getElementById('mensagem').textContent =
+      'Não foi possível carregar os pedidos. Atualize a página.';
+  }
+}
+
+carregarPedidos();
+setInterval(carregarPedidos, 15000);
+</script>
+</body>
+</html>

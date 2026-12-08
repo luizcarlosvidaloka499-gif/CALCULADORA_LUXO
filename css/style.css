@@ -1,0 +1,751 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.calculadora {
+  width: 100%;
+  max-width: 430px;
+  min-height: 85vh;
+  background: linear-gradient(145deg, #242424, #090909);
+  border: 2px solid #b9964b;
+  border-radius: 30px;
+  padding: 24px 18px;
+  box-shadow: 0 0 30px #b9964b33;
+}
+
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: #d6b66c;
+  font-size: 32px;
+  letter-spacing: 7px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 7px;
+}
+
+.visor {
+  background: #050505;
+  border: 1px solid #8d7139;
+  border-radius: 18px;
+  min-height: 135px;
+  padding: 20px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+#historico {
+  color: #bba36b;
+  font-size: 15px;
+}
+
+#resultado {
+  color: #fff;
+  font-size: clamp(35px, 10vw, 52px);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.controles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+.controles button {
+  min-height: 68px;
+  border-radius: 17px;
+  border: 1px solid #94743b;
+  background: linear-gradient(145deg, #333, #111);
+  color: #fff;
+  font-size: 25px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px #000;
+}
+
+.controles button:active,
+.voz button:active {
+  transform: scale(.95);
+}
+
+.controles button:nth-child(4n+1) {
+  color: #e2c17b;
+}
+
+.controles .zero {
+  grid-column: span 2;
+}
+
+.controles .igual {
+  background: linear-gradient(145deg, #d9b76b, #8c6828);
+  color: #080808;
+}
+
+.voz {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.voz button {
+  min-height: 58px;
+  border-radius: 16px;
+  border: 1px solid #c3a15b;
+  background: #211b10;
+  color: #e9cd8c;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+@media (max-width: 360px) {
+  .controles {
+    gap: 7px;
+  }
+  .controles button {
+    min-height: 60px;
+  }
+}
+
+/* AJUSTE PARA CABER MELHOR NA TELA */
+body {
+  align-items: flex-start;
+  padding: 10px;
+}
+
+.calculadora {
+  min-height: auto;
+  padding: 18px 14px;
+}
+
+header {
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+.visor {
+  min-height: 100px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.controles {
+  gap: 8px;
+}
+
+.controles button {
+  min-height: 55px;
+}
+
+.voz {
+  margin-top: 15px;
+  gap: 8px;
+}
+
+.voz button {
+  min-height: 48px;
+}
+
+/* MINI SMARTPHONE LUXURY */
+body {
+  min-height: 100vh;
+  align-items: center;
+  padding: 12px;
+}
+
+.calculadora {
+  width: 100%;
+  max-width: 340px;
+  min-height: auto;
+  padding: 20px 16px;
+  border-radius: 36px;
+  border: 3px solid #c5a45d;
+  box-shadow: 0 0 25px #c5a45d44;
+}
+
+header {
+  margin-bottom: 18px;
+}
+
+header h1 {
+  font-size: 27px;
+  letter-spacing: 6px;
+}
+
+.visor {
+  min-height: 105px;
+  margin-bottom: 18px;
+}
+
+.controles {
+  gap: 9px;
+}
+
+.controles button {
+  min-height: 59px;
+  border-radius: 19px;
+  font-size: 25px;
+}
+
+.voz {
+  margin-top: 18px;
+}
+
+.voz button {
+  min-height: 49px;
+  font-size: 13px;
+}
+
+
+/* ACABAMENTO PREMIUM DO MINI SMARTPHONE */
+.calculadora {
+  position: relative;
+  background: linear-gradient(145deg, #303030, #080808 65%);
+  border: 3px solid #d6b66c;
+  outline: 1px solid #705526;
+  outline-offset: 4px;
+  box-shadow:
+    0 0 18px #d6b66c55,
+    inset 0 0 22px #d6b66c18,
+    0 15px 35px #000;
+}
+
+header h1 {
+  text-shadow: 0 0 12px #d6b66c88;
+}
+
+.visor {
+  border: 2px solid #b9964b;
+  box-shadow: inset 0 0 15px #b9964b22;
+}
+
+.controles button {
+  box-shadow:
+    inset 0 1px 3px #ffffff22,
+    0 4px 7px #000;
+}
+
+.voz button {
+  border: 1px solid #d6b66c;
+  box-shadow: inset 0 0 12px #d6b66c15;
+}
+
+
+/* MINI SMARTPHONE MAIS COMPACTO */
+.calculadora {
+  max-width: 250px;
+  padding: 10px 9px;
+  border-radius: 26px;
+}
+
+header {
+  margin-bottom: 12px;
+}
+
+header h1 {
+  font-size: 24px;
+}
+
+header p {
+  font-size: 9px;
+}
+
+.visor {
+  min-height: 85px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+#historico {
+  font-size: 13px;
+}
+
+#resultado {
+  font-size: clamp(32px, 9vw, 42px);
+}
+
+.controles {
+  gap: 7px;
+}
+
+.controles button {
+  min-height: 50px;
+  border-radius: 15px;
+  font-size: 23px;
+}
+
+.voz {
+  margin-top: 12px;
+  gap: 7px;
+}
+
+.voz button {
+  min-height: 43px;
+  font-size: 12px;
+}
+
+
+/* REDUCAO REAL DO MINI SMARTPHONE */
+.calculadora {
+  width: 220px !important;
+  max-width: 220px !important;
+  padding: 8px !important;
+  border-radius: 23px !important;
+}
+
+header {
+  margin-bottom: 8px !important;
+}
+
+header h1 {
+  font-size: 19px !important;
+  letter-spacing: 3px !important;
+}
+
+header p {
+  font-size: 8px !important;
+  letter-spacing: 1px !important;
+}
+
+.visor {
+  min-height: 68px !important;
+  padding: 8px !important;
+  margin-bottom: 9px !important;
+}
+
+#historico {
+  font-size: 11px !important;
+}
+
+#resultado {
+  font-size: 32px !important;
+}
+
+.controles {
+  gap: 5px !important;
+}
+
+.controles button {
+  min-height: 40px !important;
+  font-size: 20px !important;
+  border-radius: 11px !important;
+}
+
+.voz {
+  margin-top: 9px !important;
+  gap: 5px !important;
+}
+
+.voz button {
+  min-height: 35px !important;
+  font-size: 10px !important;
+}
+
+/* AJUSTE FINAL DO TAMANHO */
+.calculadora {
+  width: 195px !important;
+  max-width: 195px !important;
+}
+
+/* AJUSTE DOS BOTOES DE VOZ */
+.calculadora {
+  width: 220px !important;
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box !important;
+}
+.voz {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.voz button {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+
+/* ESCOLHA DE TEMA */
+.tema-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 9px;
+}
+.tema-controles label,
+.tema-controles button {
+  display: block;
+  width: 100%;
+  min-height: 35px;
+  padding: 7px 3px;
+  border: 1px solid #c3a15b;
+  border-radius: 11px;
+  background: #211b10;
+  color: #e9cd8c;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* BOTOES DE TEMA MAIS DISCRETOS */
+.tema-controles {
+  gap: 5px !important;
+  margin-top: 8px !important;
+}
+
+.tema-controles label,
+.tema-controles button {
+  min-height: 27px !important;
+  height: 27px !important;
+  padding: 3px !important;
+  font-size: 9px !important;
+  border-radius: 9px !important;
+  font-weight: bold !important;
+}
+
+/* BOTOES TRANSPARENTES PARA MOSTRAR A FOTO */
+.controles button {
+  background: linear-gradient(
+    145deg,
+    rgba(65,65,65,0.48),
+    rgba(10,10,10,0.48)
+  ) !important;
+  backdrop-filter: blur(2px);
+}
+
+.controles .igual {
+  background: rgba(190,145,55,0.72) !important;
+}
+
+.voz button {
+  background: rgba(33,27,16,0.55) !important;
+  backdrop-filter: blur(2px);
+}
+
+/* VISOR COM FOTO AO FUNDO */
+.visor {
+  background: rgba(5,5,5,0.28) !important;
+  backdrop-filter: blur(2px);
+}
+
+/* REDUCAO SUAVE DA CALCULADORA */
+.calculadora {
+  width: 210px !important;
+  max-width: calc(100vw - 24px) !important;
+}
+
+/* REDUCAO MAIS VISIVEL */
+.calculadora {
+  width: 190px !important;
+  max-width: calc(100vw - 24px) !important;
+}
+
+/* GALERIA DE TEMAS PREMIUM */
+.galeria-temas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  margin-top: 5px;
+}
+.galeria-temas button {
+  width: 100%;
+  min-height: 29px;
+  border: 1px solid #c3a15b;
+  border-radius: 9px;
+  background: rgba(15, 15, 20, 0.72);
+  color: #f5dfaa;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+#abrirGaleria {
+  width: 100%;
+  min-height: 29px;
+  margin-top: 5px;
+  border: 1px solid #c3a15b;
+  border-radius: 9px;
+  background: rgba(15, 15, 20, 0.78);
+  color: #f5dfaa;
+  font-size: 9px;
+  font-weight: bold;
+}
+.galeria-temas[hidden] {
+  display: none !important;
+}
+
+/* HISTORICO DE CALCULOS */
+.historico-contas {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.historico-contas button {
+  min-height: 52px;
+  padding: 10px;
+  border: 1px solid #d6b66c;
+  border-radius: 13px;
+  background: rgba(33,27,16,.85);
+  color: #f3d58e;
+  font-size: 16px;
+  font-weight: bold;
+}
+#painelHistorico {
+  padding: 12px;
+  border: 1px solid #d6b66c;
+  border-radius: 12px;
+  color: white;
+  font-size: 17px;
+}
+#painelHistorico[hidden] {
+  display: none !important;
+}
+#listaContas {
+  padding-left: 28px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* REPRODUTOR DE MUSICA DISCRETO */
+#playerMusica {
+  width: 100% !important;
+  height: 34px !important;
+  background: rgba(15,15,15,.35) !important;
+  border: 1px solid rgba(214,182,108,.45);
+  border-radius: 12px;
+  opacity: .78;
+}
+
+/* CONTROLE DE VOLUME PREMIUM */
+#volumeMusica {
+  width: 100%;
+  accent-color: #d6b66c;
+  opacity: .85;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+
+/* CALCULADORA CIENTIFICA IMPERIAL */
+.cientifica {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.cientifica h2 {
+  grid-column: 1 / -1;
+  color: #f3d58e;
+  font-size: 18px;
+  text-align: center;
+}
+.cientifica button {
+  min-height: 55px;
+  padding: 10px;
+  border: 1px solid #d6b66c;
+  border-radius: 13px;
+  background: rgba(33,27,16,.9);
+  color: #f3d58e;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.cientifica {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 8px;
+}
+
+.cientifica button {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+
+/* CALCULADORA DE VENDAS */
+.calculadora-vendas {
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid #d6b66c;
+  border-radius: 16px;
+  background: rgba(25, 22, 17, .95);
+  box-sizing: border-box;
+  width: 100%;
+}
+.calculadora-vendas h2 {
+  color: #f3d58e;
+  text-align: center;
+  font-size: 19px;
+}
+.calculadora-vendas label {
+  display: block;
+  color: #f3d58e;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 12px 0 5px;
+}
+.calculadora-vendas input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  border: 1px solid #d6b66c;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 18px;
+}
+.calculadora-vendas button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  border: 1px solid #d6b66c;
+  border-radius: 12px;
+  background: #493719;
+  color: #f3d58e;
+  font-size: 16px;
+  font-weight: bold;
+}
+#vResultado {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid #d6b66c;
+  border-radius: 12px;
+  color: white;
+  font-size: 17px;
+}
+#vResultado strong {
+  color: #f3d58e;
+}
+
+/* CALCULADORA DE VENDAS */
+.calculadora-vendas {
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid #d6b66c;
+  border-radius: 16px;
+  background: rgba(25, 22, 17, .95);
+  box-sizing: border-box;
+  width: 100%;
+}
+.calculadora-vendas h2 {
+  color: #f3d58e;
+  text-align: center;
+  font-size: 19px;
+}
+.calculadora-vendas label {
+  display: block;
+  color: #f3d58e;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 12px 0 5px;
+}
+.calculadora-vendas input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  border: 1px solid #d6b66c;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 18px;
+}
+.calculadora-vendas button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  border: 1px solid #d6b66c;
+  border-radius: 12px;
+  background: #493719;
+  color: #f3d58e;
+  font-size: 16px;
+  font-weight: bold;
+}
+#vResultado {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid #d6b66c;
+  border-radius: 12px;
+  color: white;
+  font-size: 17px;
+}
+#vResultado strong {
+  color: #f3d58e;
+}
+
+
+/* CADASTRO DE PRODUTOS */
+#cadastroProdutos {
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid #d6b66c;
+  border-radius: 14px;
+  background: rgba(55, 42, 20, .55);
+  box-sizing: border-box;
+}
+#cadastroProdutos h3 {
+  color: #f3d58e;
+  text-align: center;
+  font-size: 18px;
+}
+#cadastroProdutos input,
+#cadastroProdutos select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  border: 1px solid #d6b66c;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 17px;
+}
+
+
+/* MENU DE FERRAMENTAS IMPERIAL */
+#botaoFerramentas {
+  width: 100%;
+  min-height: 55px;
+  margin-top: 14px;
+  border: 1px solid #d6b66c;
+  border-radius: 13px;
+  background: #493719;
+  color: #f3d58e;
+  font-size: 18px;
+  font-weight: bold;
+}
+#painelFerramentas {
+  margin-top: 12px;
+}
+#painelFerramentas[hidden] {
+  display: none !important;
+}

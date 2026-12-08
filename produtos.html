@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produtos da Loja</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f3f7;color:#292333}
+header{background:linear-gradient(135deg,#25123f,#7042a0);color:white;padding:22px 16px;text-align:center}
+main{max-width:700px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px #00000010}
+h2{color:#63349a;margin-top:0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:10px;padding:14px;background:#63349a;color:white;font-weight:bold;font-size:16px;width:100%;margin-top:14px}
+.voltar{display:inline-block;color:white;margin-top:10px}
+.produto img{width:180px;height:180px;max-width:100%;object-fit:contain;border-radius:10px;display:block;margin:10px 0}
+.produto{border:1px solid #e5dced;border-radius:10px;padding:13px;margin-top:12px}
+.preco{color:#63349a;font-weight:bold}
+.mensagem{margin-top:12px;font-weight:bold}
+
+.acoes-foto{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acoes-foto button{margin-top:8px}
+.resultados-imagem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.resultado-imagem{border:1px solid #e5dced;border-radius:10px;padding:8px;min-width:0}
+.resultado-imagem img{width:100%;height:130px;object-fit:contain;background:#f5f3f7;border-radius:7px}
+.resultado-imagem button{font-size:14px;padding:10px;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>📦 Produtos da Loja</h1>
+<p>Cadastre e organize seus produtos</p>
+<a class="voltar" href="painel.html">← Voltar ao painel</a>
+</header>
+
+<main>
+<section class="card">
+<h2>Cadastrar produto</h2>
+<form id="formProduto">
+<label for="nome">Nome do produto</label>
+<input id="nome" name="nome" maxlength="100" required placeholder="Ex.: Perfume">
+
+<label for="descricao">Descrição</label>
+<textarea id="descricao" name="descricao" maxlength="1000" placeholder="Detalhes do produto"></textarea>
+
+<label for="preco">Preço (R$)</label>
+<input id="preco" name="preco" inputmode="decimal" required placeholder="Ex.: 49,90">
+
+<label for="estoque">Quantidade em estoque</label>
+<input id="estoque" name="estoque" type="number" min="0" max="9999999" step="1" value="0" required>
+
+<label>Foto do produto</label>
+<div class="acoes-foto">
+  <button type="button" id="abrirCamera">📷 Tirar foto</button>
+  <button type="button" id="abrirGaleria">🖼️ Escolher da galeria</button>
+</div>
+<div class="busca-imagem">
+  <label for="buscarImagem">🔎 Buscar imagem na internet</label>
+  <input id="buscarImagem" type="search" maxlength="100" placeholder="Digite o nome do produto">
+  <button type="button" id="btnBuscarImagem">Buscar imagens</button>
+  <p id="estadoBusca" class="mensagem" role="status"></p>
+  <div id="resultadosImagem" class="resultados-imagem"></div>
+</div>
+<input id="fotoCamera" type="file" accept="image/*" capture="environment" style="display:none">
+<input id="fotoGaleria" type="file" accept="image/jpeg,image/png,image/webp" style="display:none">
+<img id="previsualizacao" alt="Prévia da foto do produto" style="display:none;max-width:100%;width:220px;height:220px;object-fit:contain;border:1px solid #ddd;border-radius:12px;margin-top:12px">
+<p id="estadoFoto" class="mensagem" role="status">Você poderá conferir a foto antes de salvar.</p>
+
+<button id="btnSalvar" type="submit">Salvar produto</button>
+<p class="mensagem" id="mensagem" role="status"></p>
+</form>
+</section>
+
+<section class="card">
+<h2>Meus produtos</h2>
+<div id="listaProdutos">Carregando produtos...</div>
+</section>
+</main>
+
+<script>
+const form = document.getElementById('formProduto');
+const mensagem = document.getElementById('mensagem');
+const lista = document.getElementById('listaProdutos');
+const botao = document.getElementById('btnSalvar');
+const campoCamera = document.getElementById('fotoCamera');
+const campoGaleria = document.getElementById('fotoGaleria');
+const previsualizacao = document.getElementById('previsualizacao');
+const estadoFoto = document.getElementById('estadoFoto');
+let arquivoFotoSelecionado = null;
+let creditoFoto = '';
+let licencaFoto = '';
+let fonteFoto = '';
+let urlPrevia = null;
+
+document.getElementById('abrirCamera').onclick = () => campoCamera.click();
+document.getElementById('abrirGaleria').onclick = () => campoGaleria.click();
+
+async function prepararFoto(arquivo) {
+  if (!arquivo) return;
+  if (!arquivo.type.startsWith('image/')) {
+    estadoFoto.textContent = 'Escolha um arquivo de imagem.';
+    return;
+  }
+
+  estadoFoto.textContent = 'Preparando e otimizando a foto...';
+
+  try {
+    const bitmap = await createImageBitmap(arquivo);
+    const escala = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * escala));
+    canvas.height = Math.max(1, Math.round(bitmap.height * escala));
+    const contexto = canvas.getContext('2d');
+    contexto.fillStyle = '#ffffff';
+    contexto.fillRect(0, 0, canvas.width, canvas.height);
+    contexto.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+
+    let qualidade = 0.84;
+    let blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', qualidade));
+
+    while (blob && blob.size > 2.8 * 1024 * 1024 && qualidade > 0.55) {
+      qualidade -= 0.08;
+      blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', qualidade));
+    }
+
+    if (!blob || blob.size > 3 * 1024 * 1024) {
+      throw new Error('Não foi possível reduzir a foto o suficiente.');
+    }
+
+    arquivoFotoSelecionado = new File([blob], 'foto-produto.jpg', {type: 'image/jpeg'});
+    if (urlPrevia) URL.revokeObjectURL(urlPrevia);
+    urlPrevia = URL.createObjectURL(blob);
+    previsualizacao.src = urlPrevia;
+    previsualizacao.style.display = 'block';
+    estadoFoto.textContent = 'Foto pronta! Confira a prévia ou escolha outra.';
+  } catch (erro) {
+    arquivoFotoSelecionado = null;
+    estadoFoto.textContent = erro.message || 'Não foi possível preparar a foto.';
+  }
+}
+
+campoCamera.addEventListener('change', () => {
+  creditoFoto = licencaFoto = fonteFoto = '';
+  prepararFoto(campoCamera.files[0]);
+});
+campoGaleria.addEventListener('change', () => {
+  creditoFoto = licencaFoto = fonteFoto = '';
+  prepararFoto(campoGaleria.files[0]);
+});
+
+const buscarImagem = document.getElementById('buscarImagem');
+const btnBuscarImagem = document.getElementById('btnBuscarImagem');
+const estadoBusca = document.getElementById('estadoBusca');
+const resultadosImagem = document.getElementById('resultadosImagem');
+
+btnBuscarImagem.addEventListener('click', buscarImagens);
+buscarImagem.addEventListener('keydown', evento => {
+  if (evento.key === 'Enter') {
+    evento.preventDefault();
+    buscarImagens();
+  }
+});
+
+async function buscarImagens() {
+  const termo = buscarImagem.value.trim();
+  if (termo.length < 2) {
+    estadoBusca.textContent = 'Digite pelo menos duas letras.';
+    return;
+  }
+
+  btnBuscarImagem.disabled = true;
+  estadoBusca.textContent = 'Buscando imagens...';
+  resultadosImagem.replaceChildren();
+
+  try {
+    const parametros = new URLSearchParams({
+      q: termo,
+      page_size: '12',
+      license_type: 'commercial,modification'
+    });
+    const resposta = await fetch('https://api.openverse.org/v1/images/?' + parametros);
+    if (!resposta.ok) throw new Error('A busca está temporariamente indisponível.');
+
+    const dados = await resposta.json();
+    resultadosImagem.replaceChildren();
+
+    if (!dados.results || !dados.results.length) {
+      estadoBusca.textContent = 'Nenhuma imagem encontrada. Tente outro nome.';
+      return;
+    }
+
+    estadoBusca.textContent = dados.result_count + ' imagens encontradas. Escolha uma:';
+
+    for (const imagem of dados.results) {
+      const cartao = document.createElement('article');
+      cartao.className = 'resultado-imagem';
+
+      const miniatura = document.createElement('img');
+      miniatura.src = imagem.thumbnail;
+      miniatura.alt = imagem.title || 'Imagem encontrada';
+      miniatura.loading = 'lazy';
+
+      const titulo = document.createElement('p');
+      titulo.textContent = imagem.title || 'Imagem sem título';
+
+      const autor = document.createElement('small');
+      autor.textContent = 'Autor: ' + (imagem.creator || 'Não informado') +
+        ' | Licença: ' + imagem.license.toUpperCase();
+
+      const escolher = document.createElement('button');
+      escolher.type = 'button';
+      escolher.textContent = 'Usar esta imagem';
+      escolher.onclick = function(evento) {
+        evento.preventDefault();
+        evento.stopPropagation();
+        estadoBusca.textContent = 'BOTÃO ACIONADO COM SUCESSO!';
+      };
+
+      cartao.append(miniatura, titulo, autor, escolher);
+      resultadosImagem.append(cartao);
+    }
+  } catch (erro) {
+    estadoBusca.textContent = erro.message || 'Não foi possível buscar imagens.';
+  } finally {
+    btnBuscarImagem.disabled = false;
+  }
+}
+
+async function selecionarImagemEncontrada(imagem, botaoEscolha) {
+  botaoEscolha.disabled = true;
+  estadoBusca.textContent = 'Preparando a imagem escolhida...';
+  try {
+    const resposta = await fetch('/api/imagens/openverse/' + encodeURIComponent(imagem.id));
+    if (!resposta.ok) {
+      const erro = await resposta.json().catch(() => ({}));
+      throw new Error(erro.erro || 'Não foi possível carregar esta imagem.');
+    }
+
+    const blob = await resposta.blob();
+    if (!blob.type.startsWith('image/')) throw new Error('Imagem inválida.');
+
+    await prepararFoto(new File([blob], 'imagem-openverse.jpg', { type: blob.type }));
+    if (!arquivoFotoSelecionado) throw new Error('Não foi possível preparar a imagem.');
+
+    creditoFoto = imagem.attribution || '';
+    licencaFoto = imagem.license || '';
+    fonteFoto = imagem.foreign_landing_url || '';
+    estadoBusca.textContent = 'Imagem selecionada! Confira a prévia antes de salvar.';
+  } catch (erro) {
+    estadoBusca.textContent = erro.message || 'Falha ao selecionar a imagem.';
+  } finally {
+    botaoEscolha.disabled = false;
+  }
+}
+
+function limparFotoSelecionada() {
+  arquivoFotoSelecionado = null;
+  creditoFoto = licencaFoto = fonteFoto = '';
+  campoCamera.value = '';
+  campoGaleria.value = '';
+  if (urlPrevia) URL.revokeObjectURL(urlPrevia);
+  urlPrevia = null;
+  previsualizacao.removeAttribute('src');
+  previsualizacao.style.display = 'none';
+  estadoFoto.textContent = 'Você poderá conferir a foto antes de salvar.';
+}
+
+let produtoEditando = null;
+
+function mostrarProdutos(produtos) {
+  lista.replaceChildren();
+
+  if (!produtos.length) {
+    lista.textContent = 'Nenhum produto cadastrado ainda.';
+    return;
+  }
+
+  for (const produto of produtos) {
+    const item = document.createElement('article');
+    item.className = 'produto';
+
+    if (produto.foto) {
+      const imagem = document.createElement('img');
+      imagem.src = produto.foto;
+      imagem.alt = 'Foto de ' + produto.nome;
+      item.append(imagem);
+    }
+
+    if (produto.foto_credito || produto.foto_licenca) {
+      const credito = document.createElement('p');
+      credito.textContent = produto.foto_credito || 'Crédito não informado';
+      item.append(credito);
+
+      const licenca = document.createElement('small');
+      licenca.textContent = 'Licença: ' + produto.foto_licenca.toUpperCase();
+      item.append(licenca);
+
+      if (produto.foto_fonte) {
+        const fonte = document.createElement('a');
+        fonte.href = produto.foto_fonte;
+        fonte.target = '_blank';
+        fonte.rel = 'noopener noreferrer';
+        fonte.textContent = 'Ver fonte original';
+        item.append(fonte);
+      }
+    }
+
+    const nome = document.createElement('strong');
+    nome.textContent = produto.nome;
+
+    const descricao = document.createElement('p');
+    descricao.textContent = produto.descricao || 'Sem descrição';
+
+    const preco = document.createElement('p');
+    preco.className = 'preco';
+    preco.textContent = (produto.preco_centavos / 100).toLocaleString('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    });
+
+    const estoque = document.createElement('p');
+    estoque.textContent = 'Estoque: ' + produto.estoque;
+
+    const editar = document.createElement('button');
+    editar.type = 'button';
+    editar.textContent = '✏️ Editar';
+    editar.onclick = () => {
+      produtoEditando = produto.id;
+      form.elements.nome.value = produto.nome;
+      form.elements.descricao.value = produto.descricao || '';
+      form.elements.preco.value = (produto.preco_centavos / 100).toFixed(2).replace('.', ',');
+      form.elements.estoque.value = produto.estoque;
+      botao.textContent = 'Atualizar produto';
+      mensagem.textContent = 'Editando: ' + produto.nome;
+      form.scrollIntoView({behavior: 'smooth'});
+    };
+
+    const excluir = document.createElement('button');
+    excluir.type = 'button';
+    excluir.textContent = '🗑️ Excluir';
+    excluir.style.background = '#a83250';
+    excluir.onclick = () => excluirProduto(produto.id, produto.nome);
+
+    item.append(nome, descricao, preco, estoque, editar, excluir);
+    lista.append(item);
+  }
+}
+
+async function carregarProdutos() {
+  try {
+    const resposta = await fetch('/api/produtos');
+    if (resposta.status === 401) {
+      location.href = 'login.html';
+      return;
+    }
+    if (!resposta.ok) throw new Error();
+    const dados = await resposta.json();
+    mostrarProdutos(dados.produtos || []);
+  } catch {
+    lista.textContent = 'Não foi possível carregar os produtos.';
+  }
+}
+
+async function excluirProduto(id, nome) {
+  if (!confirm('Deseja realmente excluir o produto ' + nome + '?')) return;
+
+  try {
+    const resposta = await fetch('/api/produtos/' + encodeURIComponent(id), {
+      method: 'DELETE'
+    });
+    const resultado = await resposta.json();
+
+    if (resposta.status === 401) {
+      location.href = 'login.html';
+      return;
+    }
+    if (!resposta.ok) throw new Error(resultado.erro || 'Erro ao excluir.');
+
+    mensagem.textContent = 'Produto excluído com sucesso!';
+    await carregarProdutos();
+  } catch (erro) {
+    mensagem.textContent = erro.message || 'Não foi possível excluir.';
+  }
+}
+
+form.addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  mensagem.textContent = '';
+  botao.disabled = true;
+  botao.textContent = produtoEditando ? 'Atualizando...' : 'Salvando...';
+
+  const dados = {
+    nome: form.elements.nome.value.trim(),
+    descricao: form.elements.descricao.value.trim(),
+    preco: form.elements.preco.value.trim(),
+    estoque: Number(form.elements.estoque.value)
+  };
+
+  try {
+    const resposta = await fetch(
+      produtoEditando
+        ? '/api/produtos/' + encodeURIComponent(produtoEditando)
+        : '/api/produtos',
+      {
+        method: produtoEditando ? 'PUT' : 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(dados)
+      }
+    );
+
+    const resultado = await resposta.json();
+
+    if (resposta.status === 401) {
+      location.href = 'login.html';
+      return;
+    }
+    if (!resposta.ok) throw new Error(resultado.erro || 'Erro ao salvar.');
+
+    const idProduto = produtoEditando || resultado.id;
+    const arquivoFoto = arquivoFotoSelecionado;
+
+    if (arquivoFoto) {
+      const dadosFoto = new FormData();
+      dadosFoto.append('foto', arquivoFoto);
+      dadosFoto.append('foto_credito', creditoFoto);
+      dadosFoto.append('foto_licenca', licencaFoto);
+      dadosFoto.append('foto_fonte', fonteFoto);
+
+      const respostaFoto = await fetch(
+        '/api/produtos/' + encodeURIComponent(idProduto) + '/foto',
+        { method: 'POST', body: dadosFoto }
+      );
+
+      if (respostaFoto.status === 401) {
+        location.href = 'login.html';
+        return;
+      }
+
+      const resultadoFoto = await respostaFoto.json();
+
+      if (!respostaFoto.ok) {
+        produtoEditando = null;
+        form.reset();
+        limparFotoSelecionada();
+        mensagem.textContent = 'Produto salvo, mas a foto não foi enviada: '
+          (resultadoFoto.erro || 'Tente novamente editando o produto.');
+        await carregarProdutos();
+        return;
+      }
+    }
+
+    mensagem.textContent = produtoEditando
+      ? 'Produto atualizado com sucesso!'
+      : 'Produto cadastrado com sucesso!';
+
+    produtoEditando = null;
+    form.reset();
+    limparFotoSelecionada();
+    await carregarProdutos();
+  } catch (erro) {
+    mensagem.textContent = erro.message || 'Não foi possível salvar.';
+  } finally {
+    botao.disabled = false;
+    botao.textContent = 'Salvar produto';
+  }
+});
+
+carregarProdutos();
+</script>
+</body>
+</html>

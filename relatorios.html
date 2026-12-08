@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatórios</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#f3eff8;font-family:Arial,sans-serif;color:#29213a}
+header{background:linear-gradient(120deg,#25123f,#7042a0);color:white;padding:22px;border-radius:14px}
+h1{margin:0;font-size:25px}
+main{max-width:850px;margin:20px auto}
+.card{background:white;padding:18px;margin:14px 0;border-radius:13px;box-shadow:0 3px 12px #00000010}
+.valor{font-size:25px;font-weight:bold;color:#4d2678}
+button{border:0;border-radius:9px;padding:12px 17px;background:#7042a0;color:white;font-weight:bold;font-size:15px}
+.muted{color:#716b7a}
+</style>
+</head>
+<body>
+<header><h1>📊 Relatórios</h1><p>Resumo dos resultados da sua loja</p></header>
+<main>
+<div class="card"><div class="muted">Total de pedidos</div><div class="valor" id="pedidos">Carregando...</div></div>
+<div class="card"><div class="muted">Vendas confirmadas</div><div class="valor" id="confirmadas">—</div></div>
+<div class="card"><div class="muted">Pagamentos pendentes ou não confirmados</div><div class="valor" id="pendentes">—</div></div>
+<div class="card"><div class="muted">Faturamento confirmado</div><div class="valor" id="faturamento">—</div></div>
+<div class="card"><div class="muted">Valor médio por venda confirmada</div><div class="valor" id="media">—</div></div>
+<button onclick="location.href='painel.html'">Voltar ao painel</button>
+</main>
+<script>
+const dinheiro=v=>(Number(v||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const confirmados=['aprovado','aprovada','approved','paid','pago','paga','confirmado','confirmada'];
+async function carregar(){
+ try{
+  const r=await fetch('/api/meus-pedidos');
+  if(r.status===401){location.href='login.html';return}
+  if(!r.ok)throw new Error();
+  const dados=await r.json();
+  const pedidos=dados.pedidos || [];
+  const vendas=pedidos.filter(p=>confirmados.includes(String(p.pagamento_status||'').toLowerCase().trim()));
+  const total=vendas.reduce((s,p)=>s+Number(p.total_centavos||0),0);
+  document.getElementById('pedidos').textContent=pedidos.length;
+  document.getElementById('confirmadas').textContent=vendas.length;
+  document.getElementById('pendentes').textContent=pedidos.length-vendas.length;
+  document.getElementById('faturamento').textContent=dinheiro(total);
+  document.getElementById('media').textContent=dinheiro(vendas.length?total/vendas.length:0);
+ }catch(e){
+  document.getElementById('pedidos').textContent='Não foi possível carregar';
+ }
+}
+carregar();
+</script>
+</body>
+</html>
