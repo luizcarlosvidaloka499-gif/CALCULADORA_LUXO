@@ -1250,6 +1250,6 @@ app.get('/api/imagens/openverse/:id', exigirLogin, async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, process.env.HOST || '0.0.0.0', () => {
+app.listen(PORT, process.env.HOST || "0.0.0.0", () => {
   console.log('Servidor iniciado na porta ' + PORT);
 });
