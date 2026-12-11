@@ -900,3 +900,79 @@ main.calculadora.ferramentas-abertas .coluna-calculadora {
   min-height: 46px;
   margin-bottom: 12px;
 }
+
+/* EFEITOS ANIMADOS INDEPENDENTES */
+.ambiente-efeitos {
+  position: relative;
+  isolation: isolate;
+}
+
+.efeitos-camada {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.ambiente-efeitos > :not(.efeitos-camada) {
+  position: relative;
+  z-index: 1;
+}
+
+.particula {
+  position: absolute;
+  left: var(--posicao);
+  bottom: -35px;
+  opacity: 0;
+  animation: particulas-subindo var(--duracao) linear infinite;
+  animation-delay: var(--atraso);
+}
+
+.efeito-coracoes .particula::before {
+  content: "♥";
+  color: #ff5c9a;
+  font-size: 19px;
+  text-shadow: 0 0 10px #ff398c;
+}
+
+.efeito-dourado .particula::before {
+  content: "✦";
+  color: #ffd76a;
+  font-size: 21px;
+  text-shadow: 0 0 12px #ffbd32;
+}
+
+.efeito-estrelas .particula::before {
+  content: "★";
+  color: #65caff;
+  font-size: 18px;
+  text-shadow: 0 0 12px #249cff;
+}
+
+@keyframes particulas-subindo {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: .75; }
+  80% { opacity: .65; }
+  100% { transform: translateY(-420px) rotate(180deg); opacity: 0; }
+}
+
+.botao-efeitos {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin: 10px 0;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  background: #17130a;
+  color: #f5d778;
+  font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particula {
+    animation: none !important;
+    display: none;
+  }
+}
