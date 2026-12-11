@@ -1080,6 +1080,8 @@ app.get('/painel.html', (req, res) => {
   }
 });
 
+app.use('/database', (req, res) => res.sendStatus(404));
+
 app.use('/uploads', express.static(process.env.DATA_DIR ? path.join(process.env.DATA_DIR, 'uploads') : path.join(__dirname, 'uploads')));
 app.use(express.static(__dirname));
 
