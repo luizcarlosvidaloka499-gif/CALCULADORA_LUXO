@@ -976,3 +976,37 @@ main.calculadora.ferramentas-abertas .coluna-calculadora {
     display: none;
   }
 }
+
+/* NOVOS EFEITOS ANIMADOS */
+.efeito-bolhas .particula::before {
+  content: "○";
+  color: #8be9ff;
+  font-size: 23px;
+  text-shadow: 0 0 12px #42dfff;
+}
+.efeito-borboletas .particula::before {
+  content: "🦋";
+  font-size: 19px;
+}
+.efeito-vagalumes .particula::before {
+  content: "✧";
+  color: #d9ff70;
+  font-size: 23px;
+  text-shadow: 0 0 15px #caff39;
+}
+.efeito-petalas .particula::before {
+  content: "🌸";
+  font-size: 19px;
+}
+.efeito-neve .particula::before {
+  content: "❄";
+  color: #d8f5ff;
+  font-size: 20px;
+  text-shadow: 0 0 10px #70cfff;
+}
+.efeito-confetes .particula::before {
+  content: "▪";
+  color: #ff79bd;
+  font-size: 25px;
+  text-shadow: 0 0 8px #ff79bd;
+}

@@ -8,7 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
     { nome: 'DESLIGADO', simbolo: '○', classe: '' },
     { nome: 'CORAÇÕES', simbolo: '❤️', classe: 'efeito-coracoes' },
     { nome: 'DOURADO', simbolo: '✨', classe: 'efeito-dourado' },
-    { nome: 'ESTRELAS', simbolo: '⭐', classe: 'efeito-estrelas' }
+    { nome: 'ESTRELAS', simbolo: '⭐', classe: 'efeito-estrelas' },
+    { nome: 'BOLHAS', simbolo: '🫧', classe: 'efeito-bolhas' },
+    { nome: 'BORBOLETAS', simbolo: '🦋', classe: 'efeito-borboletas' },
+    { nome: 'VAGALUMES', simbolo: '🌟', classe: 'efeito-vagalumes' },
+    { nome: 'PÉTALAS', simbolo: '🌸', classe: 'efeito-petalas' },
+    { nome: 'NEVE', simbolo: '❄️', classe: 'efeito-neve' },
+    { nome: 'CONFETES', simbolo: '🎉', classe: 'efeito-confetes' }
   ];
 
   ambientes.forEach((ambiente, indice) => {
