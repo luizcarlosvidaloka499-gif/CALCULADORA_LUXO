@@ -749,3 +749,40 @@ header p {
 #painelFerramentas[hidden] {
   display: none !important;
 }
+
+
+/* MENU COMPACTO DA CALCULADORA DE VENDAS */
+.vendas-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.vendas-menu button {
+  min-width: 0;
+  min-height: 76px;
+  margin: 0;
+  padding: 10px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #d6b66c;
+  border-radius: 13px;
+  background: rgba(33,27,16,.9);
+  color: #f3d58e;
+  font-size: 25px;
+  font-weight: bold;
+}
+.vendas-menu button span {
+  font-size: 13px;
+  text-align: center;
+}
+.vendas-aba[hidden] {
+  display: none !important;
+}
+.vendas-aba {
+  width: 100%;
+  box-sizing: border-box;
+}

@@ -63,6 +63,15 @@
 
   <section class="calculadora-vendas" id="calculadoraVendas">
     <h2>🛍️ CALCULADORA DE VENDAS</h2>
+
+    <div class="vendas-menu">
+      <button type="button" onclick="abrirAbaVenda('abaPrecos')">💰<span>PREÇOS</span></button>
+      <button type="button" onclick="abrirAbaVenda('abaProdutos')">📦<span>MEUS PRODUTOS</span></button>
+      <button type="button" onclick="abrirAbaVenda('abaCarrinho')">🛒<span>CARRINHO</span></button>
+      <button type="button" onclick="abrirAbaVenda('abaFinalizar')">🧾<span>FINALIZAR</span></button>
+    </div>
+
+    <div class="vendas-aba" id="abaPrecos">
     <label>Preço de cada produto (R$)</label>
     <input id="vPreco" type="number" min="0" step="0.01" placeholder="Ex.: 50,00">
     <label>Quantidade</label>
@@ -73,7 +82,16 @@
     <input id="vDesconto" type="number" min="0" max="100" step="0.01" placeholder="Ex.: 10">
     <label>Comissão (%)</label>
     <input id="vComissao" type="number" min="0" step="0.01" placeholder="Ex.: 5">
+    <button type="button" onclick="calcularVenda()">👑 CALCULAR VENDA</button>
+    <button type="button" onclick="limparVenda()">🧹 LIMPAR</button>
+    <div id="vResultado" style="display:none">
+      <p>Total da venda: <strong id="vTotal"></strong></p>
+      <p>Lucro estimado: <strong id="vLucro"></strong></p>
+      <p>Comissão: <strong id="vValorComissao"></strong></p>
+    </div>
+    </div>
 
+    <div class="vendas-aba" id="abaProdutos" hidden>
     <div id="cadastroProdutos">
       <h3>📦 MEUS PRODUTOS</h3>
       <label>Nome do produto</label>
@@ -89,6 +107,9 @@
       </select>
       <button type="button" onclick="usarProduto()">📋 USAR NA VENDA</button>
     </div>
+    </div>
+
+    <div class="vendas-aba" id="abaCarrinho" hidden>
     <div id="carrinhoImperial">
       <h3>🛒 CARRINHO DE COMPRAS</h3>
       <label>Quantidade do produto</label>
@@ -100,6 +121,10 @@
         <p>Custo total: <strong id="custoCarrinho">R$ 0,00</strong></p>
         <p>Lucro estimado: <strong id="lucroCarrinho">R$ 0,00</strong></p>
       </div>
+    </div>
+    </div>
+
+    <div class="vendas-aba" id="abaFinalizar" hidden>
       <button type="button" onclick="finalizarCompra()">👑 FINALIZAR COMPRA</button>
       <div id="resumoPedido" hidden>
         <h3>🧾 RESUMO DO PEDIDO</h3>
@@ -107,14 +132,6 @@
         <p>Total do pedido: <strong id="totalPedido">R$ 0,00</strong></p>
       </div>
       <button type="button" onclick="limparCarrinho()">🗑️ ESVAZIAR CARRINHO</button>
-    </div>
-
-    <button type="button" onclick="calcularVenda()">👑 CALCULAR VENDA</button>
-    <button type="button" onclick="limparVenda()">🧹 LIMPAR</button>
-    <div id="vResultado" style="display:none">
-      <p>Total da venda: <strong id="vTotal"></strong></p>
-      <p>Lucro estimado: <strong id="vLucro"></strong></p>
-      <p>Comissão: <strong id="vValorComissao"></strong></p>
     </div>
   </section>
 
@@ -151,6 +168,13 @@
   </div>
 </main>
 
+<script>
+function abrirAbaVenda(id) {
+  document.querySelectorAll('#calculadoraVendas .vendas-aba').forEach(aba => {
+    aba.hidden = aba.id !== id;
+  });
+}
+</script>
 <script src="js/calculadora.js"></script>
 <script src="js/tema.js"></script>
 <script src="js/musica.js"></script>
