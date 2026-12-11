@@ -111,6 +111,7 @@ function toggleFerramentas() {
   const painel = document.getElementById('painelFerramentas');
   const botao = document.getElementById('botaoFerramentas');
   painel.hidden = !painel.hidden;
+  document.querySelector('main.calculadora').classList.toggle('ferramentas-abertas', !painel.hidden);
   botao.textContent = painel.hidden
     ? '⚙️ FERRAMENTAS'
     : '✖️ FECHAR FERRAMENTAS';
