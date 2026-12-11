@@ -1645,3 +1645,30 @@ header p {
 .coluna-calculadora > button[onclick*="painel.html"] {
   font-size: 11px !important;
 }
+
+/* DIMENSIONAMENTO RESPONSIVO AUTOMATICO DA CALCULADORA */
+@media (max-width: 900px) {
+  body {
+    padding: 6px !important;
+  }
+
+  main.calculadora:not(.ferramentas-abertas) {
+    width: 100% !important;
+    max-width: none !important;
+    justify-content: center !important;
+  }
+
+  main.calculadora:not(.ferramentas-abertas) .coluna-calculadora {
+    flex: 0 1 calc(100vw - 24px) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  main.calculadora:not(.ferramentas-abertas) .calculadora-fundo {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+}
