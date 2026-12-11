@@ -1,7 +1,7 @@
 
 const seletorTema = document.getElementById('fotoTema');
 const botaoOriginal = document.getElementById('temaOriginal');
-const calculadora = document.querySelector('.calculadora');
+const calculadora = document.querySelector('.calculadora-fundo');
 const abrirGaleria = document.getElementById('abrirGaleria');
 const galeriaTemas = document.getElementById('galeriaTemas');
 
@@ -37,7 +37,7 @@ banco.onsuccess = () => {
   };
 
   buscaFoto.onsuccess = () => {
-    if (buscaFoto.result && !buscaTema.result) {
+    if (buscaFoto.result) {
       aplicarFoto(buscaFoto.result);
     }
   };
@@ -76,7 +76,7 @@ banco.onsuccess = () => {
 
 function aplicarTemaPronto(nome) {
   calculadora.style.backgroundImage = temas[nome];
-  calculadora.style.backgroundSize = '100% 100%';
+  calculadora.style.backgroundSize = 'cover';
   calculadora.style.backgroundPosition = 'center';
 }
 
@@ -85,6 +85,6 @@ function aplicarFoto(arquivo) {
   window.fotoTemaURL = URL.createObjectURL(arquivo);
   calculadora.style.backgroundImage =
     'linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15)),url("' + window.fotoTemaURL + '")';
-  calculadora.style.backgroundSize = '100% 100%';
+  calculadora.style.backgroundSize = 'cover';
   calculadora.style.backgroundPosition = 'center';
 }
