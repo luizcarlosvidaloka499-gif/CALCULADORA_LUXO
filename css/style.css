@@ -861,3 +861,42 @@ main.calculadora {
   width: 100%;
   box-sizing: border-box;
 }
+
+
+/* MODO DE TELA UNICA */
+body {
+  overflow-x: hidden !important;
+  justify-content: center !important;
+}
+
+main.calculadora {
+  display: flex !important;
+  flex-direction: row;
+  justify-content: center;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+}
+
+.coluna-calculadora {
+  flex: 0 1 560px !important;
+  width: calc(100vw - 24px) !important;
+  max-width: 560px !important;
+}
+
+main.calculadora.ferramentas-abertas .coluna-calculadora {
+  display: none !important;
+}
+
+#painelFerramentas {
+  flex: 0 1 560px !important;
+  width: calc(100vw - 24px) !important;
+  max-width: 560px !important;
+  margin: 0 auto !important;
+}
+
+#voltarCalculadora {
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 12px;
+}
