@@ -8,6 +8,7 @@ const bcrypt = require('bcryptjs');
 const db = require('./database/banco');
 
 const app = express();
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
 app.use(express.json({ limit: '100kb' }));
@@ -131,6 +132,7 @@ const uploadFoto = multer({
 
 const DURACAO_SESSAO = 7 * 24 * 60 * 60 * 1000;
 const tentativasLogin = new Map();
+const tentativasLoginAdmin = new Map();
 
 app.use((req, res, next) => {
   const bloqueados = [
@@ -301,17 +303,51 @@ app.post('/api/cadastro', (req, res) => {
   }
 });
 
+const atributoSecure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+
+
+
 app.post("/api/admin/login", (req, res) => {
   try {
+    const ip = req.ip || 'desconhecido';
+    const agora = Date.now();
+    let controle = tentativasLoginAdmin.get(ip);
+
+    if (!controle || agora - controle.inicio > 15 * 60 * 1000) {
+      controle = { inicio: agora, quantidade: 0 };
+      tentativasLoginAdmin.set(ip, controle);
+    }
+
+    if (controle.quantidade >= 5) {
+      return res.status(429).json({ erro: "Muitas tentativas. Aguarde 15 minutos." });
+    }
+
+    if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_SENHA_HASH) {
+      return res.status(503).json({ erro: "Acesso administrativo não configurado." });
+    }
+
     const { email, senha } = req.body || {};
-    if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_SENHA_HASH) return res.status(503).json({ erro: "Acesso administrativo não configurado." });
-    if (typeof email !== "string" || typeof senha !== "string" || email.trim().toLowerCase() !== process.env.ADMIN_EMAIL.trim().toLowerCase() || !bcrypt.compareSync(senha, process.env.ADMIN_SENHA_HASH)) return res.status(401).json({ erro: "E-mail ou senha inválidos." });
+
+    if (
+      typeof email !== "string" ||
+      typeof senha !== "string" ||
+      email.trim().toLowerCase() !== process.env.ADMIN_EMAIL.trim().toLowerCase() ||
+      !bcrypt.compareSync(senha, process.env.ADMIN_SENHA_HASH)
+    ) {
+      controle.quantidade++;
+      return res.status(401).json({ erro: "E-mail ou senha inválidos." });
+    }
+
+    tentativasLoginAdmin.delete(ip);
+
     const token = crypto.randomBytes(32).toString("hex");
     const hash = crypto.createHash("sha256").update(token).digest("hex");
     const expiracao = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString();
+
     db.prepare("DELETE FROM sessoes_admin WHERE expira_em <= ?").run(new Date().toISOString());
     db.prepare("INSERT INTO sessoes_admin (token_hash, expira_em) VALUES (?, ?)").run(hash, expiracao);
-    res.setHeader("Set-Cookie", "imperio_admin=" + token + "; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800");
+
+    res.setHeader("Set-Cookie", "imperio_admin=" + token + "; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800" + atributoSecure);
     return res.json({ sucesso: true });
   } catch (erro) {
     console.error("Erro no login administrativo:", erro.message);
@@ -321,7 +357,7 @@ app.post("/api/admin/login", (req, res) => {
 
 app.post('/api/login', (req, res) => {
   try {
-    const ip = req.socket.remoteAddress || 'desconhecido';
+    const ip = req.ip || 'desconhecido';
     const agora = Date.now();
     let controle = tentativasLogin.get(ip);
 
@@ -377,7 +413,7 @@ app.post('/api/login', (req, res) => {
 
     res.setHeader(
       'Set-Cookie',
-      `imperio_sessao=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=604800`
+      `imperio_sessao=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=604800${atributoSecure}`
     );
 
     return res.json({
