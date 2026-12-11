@@ -126,12 +126,17 @@ function falarResultado() {
     return;
   }
   if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
   const fala = new SpeechSynthesisUtterance(
     'O resultado é ' + resultadoCalculado.replace('.', ' vírgula ')
   );
   fala.lang = 'pt-BR';
   fala.rate = 0.9;
-  speechSynthesis.speak(fala);
+  fala.volume = 1;
+  setTimeout(() => {
+    speechSynthesis.resume();
+    speechSynthesis.speak(fala);
+  }, 100);
 }
 
 function ouvirComando() {

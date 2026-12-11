@@ -1275,3 +1275,373 @@ header p {
   min-height: 30px !important;
   padding: 2px 6px !important;
 }
+
+/* PADRONIZACAO DA ESPESSURA DAS BARRAS - LARGURAS PRESERVADAS */
+.tema-controles label,
+.tema-controles button,
+.galeria-temas button,
+#botaoFerramentas,
+.coluna-calculadora > button[onclick*="cadastro.html"],
+.coluna-calculadora > button[onclick*="login.html"],
+.botao-efeitos {
+  width: 100% !important;
+  height: 27px !important;
+  min-height: 27px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  box-sizing: border-box !important;
+}
+
+/* NUMEROS REDUZIDOS APROXIMADAMENTE 15% */
+.controles button {
+  font-size: 11px !important;
+}
+
+#resultado {
+  font-size: 12px !important;
+}
+
+/* CABECALHO MAIS FINO */
+header {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 5px !important;
+}
+
+header h1,
+#painelFerramentas header h1 {
+  line-height: 1.05 !important;
+}
+
+header p {
+  line-height: 1.05 !important;
+  margin-top: 2px !important;
+}
+
+/* COMPACTACAO GERAL - MANTER TODAS AS LARGURAS */
+#painelFerramentas {
+  padding: 6px !important;
+  margin-top: 6px !important;
+}
+
+/* CALCULADORA CIENTIFICA */
+.controles {
+  gap: 2px !important;
+}
+.controles button {
+  min-height: 29px !important;
+  height: 29px !important;
+  padding: 1px !important;
+  font-size: 11px !important;
+  border-radius: 6px !important;
+}
+.visor {
+  min-height: 39px !important;
+  padding: 3px !important;
+  margin-bottom: 3px !important;
+}
+#resultado {
+  font-size: 12px !important;
+}
+
+/* HISTORICO MAIS FINO */
+.historico-contas {
+  gap: 4px !important;
+  margin-top: 6px !important;
+}
+.historico-contas button {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 4px !important;
+  font-size: 11px !important;
+  border-radius: 8px !important;
+}
+#historico {
+  font-size: 8px !important;
+}
+
+/* CALCULADORA DE VENDAS */
+.calculadora-vendas {
+  margin: 7px 0 !important;
+  padding: 7px !important;
+  border-radius: 10px !important;
+}
+.calculadora-vendas h2 {
+  font-size: 14px !important;
+  margin: 5px 0 !important;
+}
+.calculadora-vendas label {
+  font-size: 11px !important;
+  margin: 6px 0 3px !important;
+}
+.calculadora-vendas input {
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 5px !important;
+  font-size: 13px !important;
+}
+.calculadora-vendas button {
+  min-height: 34px !important;
+  height: 34px !important;
+  margin-top: 6px !important;
+  padding: 4px !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+}
+#vResultado {
+  margin-top: 7px !important;
+  padding: 6px !important;
+  font-size: 12px !important;
+}
+
+/* MENU DE VENDAS - QUADRADINHOS MENORES */
+.vendas-menu {
+  gap: 5px !important;
+  margin: 7px 0 !important;
+}
+.vendas-menu button {
+  min-height: 46px !important;
+  height: 46px !important;
+  padding: 4px 2px !important;
+  gap: 2px !important;
+  font-size: 17px !important;
+  border-radius: 8px !important;
+}
+.vendas-menu button span {
+  font-size: 10px !important;
+}
+
+/* CADASTRO DE PRODUTOS */
+#cadastroProdutos {
+  margin-top: 7px !important;
+  padding: 7px !important;
+}
+#cadastroProdutos h3 {
+  font-size: 14px !important;
+  margin: 5px 0 !important;
+}
+#cadastroProdutos input,
+#cadastroProdutos select {
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 5px !important;
+  font-size: 13px !important;
+}
+
+/* ESPACOS INTERNOS DAS ABAS */
+.vendas-aba {
+  padding: 4px !important;
+}
+#painelFerramentas .cabecalho-ferramentas {
+  margin-bottom: 7px !important;
+}
+
+/* AJUSTE MAIS COMPACTO - LARGURAS INALTERADAS */
+.controles {
+  gap: 2px !important;
+}
+.controles button {
+  height: 23px !important;
+  min-height: 23px !important;
+  padding: 0 !important;
+  font-size: 9px !important;
+  border-radius: 5px !important;
+  box-shadow: 0 1px 2px #000 !important;
+}
+
+/* VISOR E NUMEROS */
+.visor {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 2px !important;
+  margin-bottom: 3px !important;
+}
+#resultado {
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+}
+#historico {
+  font-size: 7px !important;
+  line-height: 1.1 !important;
+}
+
+/* HISTORICO DE CALCULOS */
+.historico-contas {
+  gap: 3px !important;
+  margin-top: 4px !important;
+}
+.historico-contas button {
+  height: 25px !important;
+  min-height: 25px !important;
+  padding: 2px !important;
+  font-size: 9px !important;
+}
+
+/* QUADRADOS DO MENU DE VENDAS */
+.vendas-menu {
+  gap: 3px !important;
+  margin: 4px 0 !important;
+}
+.vendas-menu button {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 2px !important;
+  gap: 1px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+}
+.vendas-menu button span {
+  font-size: 8px !important;
+}
+
+/* CAMPOS E BOTOES DE VENDAS */
+.calculadora-vendas {
+  margin: 4px 0 !important;
+  padding: 4px !important;
+}
+.calculadora-vendas h2 {
+  font-size: 12px !important;
+  margin: 3px 0 !important;
+}
+.calculadora-vendas label {
+  font-size: 9px !important;
+  margin: 4px 0 2px !important;
+}
+.calculadora-vendas input,
+#cadastroProdutos input,
+#cadastroProdutos select {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 3px !important;
+  font-size: 11px !important;
+}
+.calculadora-vendas button {
+  height: 28px !important;
+  min-height: 28px !important;
+  margin-top: 4px !important;
+  padding: 2px !important;
+  font-size: 10px !important;
+}
+#vResultado {
+  margin-top: 4px !important;
+  padding: 4px !important;
+  font-size: 10px !important;
+}
+#painelFerramentas {
+  padding: 3px !important;
+}
+
+/* ACABAMENTO FINAL - TITULO E BARRAS MAIS FINOS */
+.coluna-calculadora h1,
+.coluna-calculadora h2 {
+  font-size: 14px !important;
+  line-height: 1.1 !important;
+  margin-top: 3px !important;
+  margin-bottom: 5px !important;
+}
+
+.controles button {
+  height: 20px !important;
+  min-height: 20px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+#voltarCalculadora {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  margin-bottom: 6px !important;
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+}
+
+/* COMPACTACAO FINAL DA CALCULADORA E AUDIO */
+.controles {
+  row-gap: 1px !important;
+}
+
+.controles button {
+  height: 17px !important;
+  min-height: 17px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+/* REPRODUTOR DE AUDIO MAIS FINO */
+#playerMusica {
+  height: 24px !important;
+  min-height: 24px !important;
+  border-radius: 6px !important;
+  margin: 2px 0 !important;
+}
+
+#volumeMusica {
+  height: 12px !important;
+  min-height: 12px !important;
+  margin: 1px 0 !important;
+}
+
+/* ESPACAMENTO DO BLOCO DE MUSICA */
+#playerMusica,
+#volumeMusica {
+  display: block;
+}
+
+#playerMusica + label {
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+}
+
+.tema-controles {
+  gap: 3px !important;
+  margin-top: 3px !important;
+  margin-bottom: 3px !important;
+}
+
+/* FERRAMENTAS MAIS COMPACTAS */
+#painelFerramentas {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+#painelFerramentas .cabecalho-ferramentas {
+  margin-top: 2px !important;
+  margin-bottom: 3px !important;
+}
+
+/* AJUSTE EXCLUSIVO DOS QUATRO BOTOES CIENTIFICOS */
+#painelFerramentas .cientifica {
+  gap: 4px !important;
+  margin-top: 5px !important;
+}
+
+#painelFerramentas .cientifica button {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 2px 3px !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  border-radius: 7px !important;
+}
+
+/* AJUSTE EXCLUSIVO DA CALCULADORA CIENTIFICA */
+#cientifica h2 {
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  margin: 3px 0 !important;
+}
+#cientifica button {
+  height: 25px !important;
+  min-height: 25px !important;
+  padding: 2px !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  border-radius: 6px !important;
+}
+
+/* FONTE DO BOTAO MINHA VITRINE */
+.coluna-calculadora > button[onclick*="painel.html"] {
+  font-size: 11px !important;
+}

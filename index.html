@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>Luxury Calculator</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=g54min1">
 </head>
 <body>
 
@@ -109,6 +109,48 @@
   <button type="button" onclick="location.href='login.html'">🔐 FAZER LOGIN</button>
   </div>
   <div id="painelFerramentas" hidden>
+    <header class="cabecalho-ferramentas">
+      <h1>FERRAMENTAS IMPERIAIS</h1>
+      <p>PAINEL PERSONALIZÁVEL</p>
+    </header>
+    <section class="personalizar-nome">
+      <button type="button" id="abrirPersonalizacaoFerramentas">🎨 PERSONALIZAR NOME DAS FERRAMENTAS</button>
+      <div id="painelPersonalizacaoFerramentas" hidden>
+        <label for="nomePersonalizadoFerramentas">✍️ SEU NOME OU TÍTULO</label>
+        <input id="nomePersonalizadoFerramentas" type="text" maxlength="32" placeholder="Digite o nome das ferramentas">
+        <label for="corNomeFerramentas">🌈 COR DO NOME</label>
+        <select id="corNomeFerramentas">
+          <option value="dourado">Dourado original</option>
+          <option value="azul-neon">Azul neon</option>
+          <option value="verde-neon">Verde neon</option>
+          <option value="azul-celeste">Azul celeste</option>
+          <option value="amarelo">Amarelo canário</option>
+          <option value="pink">Pink</option>
+          <option value="rosa-neon">Rosa neon</option>
+          <option value="rosa-choque">Rosa choque</option>
+          <option value="roxo">Roxo neon</option>
+          <option value="branco">Branco</option>
+        </select>
+        <label for="fonteNomeFerramentas">🔤 TIPO DE FONTE</label>
+        <select id="fonteNomeFerramentas">
+          <option value="classica">Clássica</option>
+          <option value="moderna">Moderna</option>
+          <option value="elegante">Elegante</option>
+          <option value="impacto">Impacto</option>
+          <option value="tecnologica">Tecnológica</option>
+          <option value="arredondada">Arredondada</option>
+        </select>
+        <label for="efeitoNomeFerramentas">✨ MOVIMENTO DO NOME</label>
+        <select id="efeitoNomeFerramentas">
+          <option value="nenhum">Sem movimento</option>
+          <option value="brilho">Brilho neon</option>
+          <option value="pulsar">Pulsação</option>
+          <option value="flutuar">Flutuação</option>
+          <option value="piscar">Brilho suave</option>
+        </select>
+        <button type="button" id="restaurarNomeFerramentas">↩️ RESTAURAR ORIGINAL</button>
+      </div>
+    </section>
   <button type="button" id="voltarCalculadora" onclick="toggleFerramentas()">⬅️ VOLTAR À CALCULADORA</button>
   <button type="button" onclick="location.href='painel.html'">🏪 MINHA VITRINE</button>
 
@@ -208,9 +250,7 @@
     <button type="button" id="escolherMusica">🎵 ESCOLHER MÚSICA</button>
     <input type="file" id="arquivoMusica" accept="audio/*" hidden>
     <audio id="playerMusica" controls style="width:100%;"></audio>
-    <label>🔊 VOLUME
-      <input type="range" id="volumeMusica" min="0" max="1" step="0.05" value="0.25">
-    </label>
+    <input type="range" id="volumeMusica" min="0" max="1" step="0.05" value="0.25">
     <button onclick="falarResultado()">🔊 OUVIR RESULTADO</button>
     <button onclick="ouvirComando()">🎙️ FALAR UMA CONTA</button>
   </section>
@@ -241,5 +281,6 @@ function abrirAbaVenda(id) {
 <script src="js/musica.js"></script>
   <script src="js/vendas.js"></script>
 <script src="js/efeitos.js"></script>
+
 </body>
 </html>

@@ -1118,6 +1118,32 @@ app.get('/painel.html', (req, res) => {
 
 app.use('/database', (req, res) => res.sendStatus(404));
 
+
+app.use((req, res, next) => {
+  let caminho;
+  try {
+    caminho = decodeURIComponent(req.path).toLowerCase();
+  } catch {
+    return res.sendStatus(404);
+  }
+
+  const partes = caminho.split('/').filter(Boolean);
+  const nome = partes[partes.length - 1] || '';
+  const pastas = ['database', 'node_modules', 'android', '.git'];
+  const arquivos = ['server.js', 'package.json', 'package-lock.json', 'render.yaml'];
+
+  if (
+    partes.some(p => pastas.includes(p)) ||
+    nome.startsWith('.env') ||
+    arquivos.includes(nome) ||
+    /(backup|\.bak|check)/i.test(nome)
+  ) {
+    return res.sendStatus(404);
+  }
+
+  next();
+});
+
 app.use('/uploads', express.static(process.env.DATA_DIR ? path.join(process.env.DATA_DIR, 'uploads') : path.join(__dirname, 'uploads')));
 app.use(express.static(__dirname));
 
