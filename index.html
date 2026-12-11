@@ -10,11 +10,54 @@
 <body>
 
 <main class="calculadora">
-  <div class="coluna-calculadora">\n  <div class="calculadora-fundo">
+  <div class="coluna-calculadora">
+  <div class="calculadora-fundo">
   <header>
     <h1>IMPÉRIO DOS BRASÕES</h1>
     <p>CALCULADORA PREMIUM</p>
   </header>
+  <section class="personalizar-nome">
+    <button type="button" id="abrirPersonalizacao">🎨 PERSONALIZAR NOME</button>
+    <div id="painelPersonalizacao" hidden>
+      <label for="nomePersonalizado">✍️ SEU NOME OU TÍTULO</label>
+      <input id="nomePersonalizado" type="text" maxlength="32" placeholder="Digite seu nome">
+
+      <label for="corNome">🌈 COR DO NOME</label>
+      <select id="corNome">
+        <option value="dourado">Dourado original</option>
+        <option value="azul-neon">Azul neon</option>
+        <option value="verde-neon">Verde neon</option>
+        <option value="azul-celeste">Azul celeste</option>
+        <option value="amarelo">Amarelo canário</option>
+        <option value="pink">Pink</option>
+        <option value="rosa-neon">Rosa neon</option>
+        <option value="rosa-choque">Rosa choque</option>
+        <option value="roxo">Roxo neon</option>
+        <option value="branco">Branco</option>
+      </select>
+
+      <label for="fonteNome">🔤 TIPO DE FONTE</label>
+      <select id="fonteNome">
+        <option value="classica">Clássica</option>
+        <option value="moderna">Moderna</option>
+        <option value="elegante">Elegante</option>
+        <option value="impacto">Impacto</option>
+        <option value="tecnologica">Tecnológica</option>
+        <option value="arredondada">Arredondada</option>
+      </select>
+
+      <label for="efeitoNome">✨ MOVIMENTO DO NOME</label>
+      <select id="efeitoNome">
+        <option value="nenhum">Sem movimento</option>
+        <option value="brilho">Brilho neon</option>
+        <option value="pulsar">Pulsação</option>
+        <option value="flutuar">Flutuação</option>
+        <option value="piscar">Brilho suave</option>
+      </select>
+
+      <button type="button" id="restaurarNome">↩️ RESTAURAR ORIGINAL</button>
+    </div>
+  </section>
 
   <section class="visor">
     <div id="historico">Sua experiência premium</div>
@@ -45,6 +88,18 @@
     <button onclick="numero('0')" class="zero">0</button>
     <button onclick="numero('.')">,</button>
     <button onclick="calcular()" class="igual">=</button>
+  </section>
+
+  <section class="tema-controles">
+    <label for="fotoTema">🖼️ FOTO DA CALCULADORA</label>
+    <input type="file" id="fotoTema" accept="image/*" hidden>
+    <button type="button" id="temaOriginal">✨ TEMA ORIGINAL</button>
+    <button type="button" id="abrirGaleria" aria-expanded="false">🎨 GALERIA DE TEMAS</button>
+    <div class="galeria-temas" id="galeriaTemas" hidden>
+      <button type="button" data-tema="azul">🌌 AZUL GALÁCTICO</button>
+      <button type="button" data-tema="roxo">💜 ROXO NEON</button>
+      <button type="button" data-tema="dourado">👑 DOURADO IMPERIAL</button>
+    </div>
   </section>
 
   </div>
@@ -160,14 +215,14 @@
     <button onclick="ouvirComando()">🎙️ FALAR UMA CONTA</button>
   </section>
   <section class="tema-controles">
-    <label for="fotoTema">🖼️ ESCOLHER FOTO</label>
-    <input type="file" id="fotoTema" accept="image/*" hidden>
-    <button type="button" id="temaOriginal">✨ TEMA ORIGINAL</button>
-    <button type="button" id="abrirGaleria" aria-expanded="false">🎨 GALERIA DE TEMAS</button>
-    <div class="galeria-temas" id="galeriaTemas" hidden>
-      <button type="button" data-tema="azul">🌌 AZUL GALÁCTICO</button>
-      <button type="button" data-tema="roxo">💜 ROXO NEON</button>
-      <button type="button" data-tema="dourado">👑 DOURADO IMPERIAL</button>
+    <label for="fotoTemaFerramentas">🖼️ FOTO DAS FERRAMENTAS</label>
+    <input type="file" id="fotoTemaFerramentas" accept="image/*" hidden>
+    <button type="button" id="temaOriginalFerramentas">✨ TEMA ORIGINAL</button>
+    <button type="button" id="abrirGaleriaFerramentas" aria-expanded="false">🎨 GALERIA DE TEMAS</button>
+    <div class="galeria-temas" id="galeriaTemasFerramentas" hidden>
+      <button type="button" data-tema-ferramentas="azul">🌌 AZUL GALÁCTICO</button>
+      <button type="button" data-tema-ferramentas="roxo">💜 ROXO NEON</button>
+      <button type="button" data-tema-ferramentas="dourado">👑 DOURADO IMPERIAL</button>
     </div>
   </section>
   </div>
@@ -182,6 +237,7 @@ function abrirAbaVenda(id) {
 </script>
 <script src="js/calculadora.js"></script>
 <script src="js/tema.js"></script>
+<script src="js/nome.js"></script>
 <script src="js/musica.js"></script>
   <script src="js/vendas.js"></script>
 <script src="js/efeitos.js"></script>

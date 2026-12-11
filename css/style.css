@@ -1010,3 +1010,98 @@ main.calculadora.ferramentas-abertas .coluna-calculadora {
   font-size: 25px;
   text-shadow: 0 0 8px #ff79bd;
 }
+
+/* PERSONALIZACAO DO NOME */
+.personalizar-nome {
+  width: 100%;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.personalizar-nome button,
+.personalizar-nome input,
+.personalizar-nome select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.personalizar-nome button {
+  color: #f5d77e;
+  background: #17130b;
+  border: 1px solid #c49a3a;
+  font-weight: bold;
+}
+
+.personalizar-nome label {
+  display: block;
+  margin-top: 9px;
+  color: #e8c76c;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.personalizar-nome input,
+.personalizar-nome select {
+  color: #fff;
+  background: #171717;
+  border: 1px solid #9b792e;
+}
+
+.personalizar-nome [hidden] {
+  display: none !important;
+}
+
+header h1.nome-cor-dourado { color: #d6b66c !important; text-shadow: 0 0 12px #d6b66c88; }
+header h1.nome-cor-azul-neon { color: #00bfff !important; text-shadow: 0 0 12px #00bfff, 0 0 24px #008cff; }
+header h1.nome-cor-verde-neon { color: #39ff14 !important; text-shadow: 0 0 12px #39ff14, 0 0 24px #00aa00; }
+header h1.nome-cor-azul-celeste { color: #7ddcff !important; text-shadow: 0 0 10px #38bdf8; }
+header h1.nome-cor-amarelo { color: #fff200 !important; text-shadow: 0 0 12px #fff200; }
+header h1.nome-cor-pink { color: #ff69b4 !important; text-shadow: 0 0 10px #ff69b4; }
+header h1.nome-cor-rosa-neon { color: #ff00de !important; text-shadow: 0 0 12px #ff00de, 0 0 24px #c000a8; }
+header h1.nome-cor-rosa-choque { color: #ff1493 !important; text-shadow: 0 0 12px #ff1493; }
+header h1.nome-cor-roxo { color: #bd63ff !important; text-shadow: 0 0 12px #a020f0, 0 0 24px #8000ff; }
+header h1.nome-cor-branco { color: #fff !important; text-shadow: 0 0 10px #fff; }
+
+header h1.nome-fonte-classica { font-family: Georgia, 'Times New Roman', serif !important; }
+header h1.nome-fonte-moderna { font-family: Arial, Helvetica, sans-serif !important; }
+header h1.nome-fonte-elegante { font-family: 'Palatino Linotype', 'Book Antiqua', serif !important; font-style: italic; letter-spacing: 2px !important; }
+header h1.nome-fonte-impacto { font-family: Impact, 'Arial Black', sans-serif !important; letter-spacing: 1px !important; }
+header h1.nome-fonte-tecnologica { font-family: 'Courier New', monospace !important; letter-spacing: 2px !important; }
+header h1.nome-fonte-arredondada { font-family: 'Trebuchet MS', Verdana, sans-serif !important; }
+
+header h1.nome-efeito-brilho { animation: nomeBrilho 2s ease-in-out infinite alternate; }
+header h1.nome-efeito-pulsar { animation: nomePulsar 1.8s ease-in-out infinite; }
+header h1.nome-efeito-flutuar { animation: nomeFlutuar 3s ease-in-out infinite; }
+header h1.nome-efeito-piscar { animation: nomePiscar 2.5s ease-in-out infinite; }
+
+@keyframes nomeBrilho {
+  from { filter: brightness(0.85); text-shadow: 0 0 5px currentColor; }
+  to { filter: brightness(1.5); text-shadow: 0 0 12px currentColor, 0 0 25px currentColor; }
+}
+
+@keyframes nomePulsar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes nomeFlutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes nomePiscar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header h1[class*="nome-efeito-"] {
+    animation: none !important;
+  }
+}
