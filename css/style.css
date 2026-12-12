@@ -1748,3 +1748,28 @@ header p {
     --calc-espaco-vertical: clamp(2px, 0.65vh, 6px);
   }
 }
+
+/* SUPORTE AO CLIENTE - WHATSAPP */
+.suporte-cliente {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  margin: 14px 0;
+}
+.suporte-cliente a {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: #168b50;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid #25bd70;
+  max-width: 100%;
+}
+.suporte-cliente a:focus-visible {
+  outline: 3px solid #f5d36b;
+  outline-offset: 3px;
+}
