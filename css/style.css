@@ -1924,3 +1924,36 @@ header h1 {
     box-sizing: border-box !important;
   }
 }
+
+/* EQUILIBRIO VERTICAL DA CALCULADORA */
+.visor {
+  min-height: 70px !important;
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+#historico {
+  font-size: 12px !important;
+}
+
+#resultado {
+  font-size: clamp(28px, 6vw, 38px) !important;
+}
+
+.controles {
+  gap: 7px !important;
+}
+
+.controles button {
+  min-height: 46px !important;
+  font-size: 21px !important;
+}
+
+.voz {
+  margin-top: 10px !important;
+  gap: 6px !important;
+}
+
+.voz button {
+  min-height: 40px !important;
+}
