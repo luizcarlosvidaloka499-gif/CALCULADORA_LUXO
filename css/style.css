@@ -1911,3 +1911,16 @@ header h1 {
   min-height: 46px !important;
   font-size: 13px !important;
 }
+
+/* CORRIGE A ESTRUTURA DA CALCULADORA EM TELA UNICA */
+@media (max-width: 900px) {
+  main.calculadora:not(.ferramentas-abertas) {
+    display: block !important;
+  }
+
+  main.calculadora:not(.ferramentas-abertas) > .coluna-calculadora {
+    flex: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
