@@ -1701,3 +1701,117 @@ header p {
   outline: 3px solid #f5d36b;
   outline-offset: 3px;
 }
+
+/* ADAPTACAO EXTERNA AO ESPACO REAL DA TELA */
+@media (max-width: 900px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+  }
+
+  main.calculadora:not(.ferramentas-abertas) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-content: center !important;
+  }
+
+  main.calculadora:not(.ferramentas-abertas) > .coluna-calculadora {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  main.calculadora:not(.ferramentas-abertas) .calculadora-fundo {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+/* ADAPTACAO NATURAL AO ESPACO VISIVEL DO APARELHO */
+@media (max-width: 900px) {
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-y: auto !important;
+  }
+
+  main.calculadora:not(.ferramentas-abertas) > .coluna-calculadora {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* RECONHECIMENTO AUTOMATICO DA AREA VISIVEL */
+:root {
+  --altura-real-tela: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --altura-real-tela: 100dvh;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    min-height: var(--altura-real-tela) !important;
+  }
+
+  main.calculadora {
+    min-height: 0 !important;
+    height: auto !important;
+    align-self: flex-start !important;
+  }
+
+  main.calculadora > .coluna-calculadora {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* AJUSTE NATIVO DA AREA DISPONIVEL */
+@media (max-width: 900px) {
+  body {
+    min-height: 100svh !important;
+  }
+
+  main.calculadora {
+    min-height: 0 !important;
+    height: fit-content !important;
+  }
+
+  main.calculadora > .coluna-calculadora {
+    height: fit-content !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* LARGURA RESPONSIVA UNIVERSAL */
+main.calculadora {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (max-width: 900px) {
+  body {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}

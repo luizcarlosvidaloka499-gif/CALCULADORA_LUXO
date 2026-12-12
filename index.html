@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>Luxury Calculator</title>
-<link rel="stylesheet" href="css/style.css?v=escala-corrigida-2">
+<link rel="stylesheet" href="css/style.css?v=largura-universal-1">
 </head>
 <body>
 
@@ -297,64 +297,12 @@ function abrirAbaVenda(id) {
 
 
 <script>
-/* ESCALA AUTOMATICA DA CALCULADORA */
+/* ESCALA SEM REDUCAO DA LARGURA */
 (() => {
   const principal = document.querySelector('main.calculadora');
-  if (!principal) return;
-
-  let agendado = false;
-
-  function ajustarEscala() {
-    if (agendado) return;
-    agendado = true;
-
-    requestAnimationFrame(() => {
-      agendado = false;
-      principal.style.setProperty('zoom', '1', 'important');
-
-      requestAnimationFrame(() => {
-        const altura = Math.max(
-          principal.scrollHeight,
-          principal.getBoundingClientRect().height
-        );
-        const tela = window.visualViewport
-          ? window.visualViewport.height
-          : document.documentElement.clientHeight || window.innerHeight;
-
-        const estilo = getComputedStyle(document.body);
-        const margens = parseFloat(estilo.paddingTop) +
-                        parseFloat(estilo.paddingBottom);
-        const disponivel = tela - margens - 12;
-
-        if (altura > 0 && disponivel > 0) {
-          const escala = Math.min(1, disponivel / altura);
-          principal.style.setProperty(
-            'zoom',
-            String(Math.max(0.35, escala)),
-            'important'
-          );
-        }
-      });
-    });
+  if (principal) {
+    principal.style.setProperty('zoom', '1', 'important');
   }
-
-  window.addEventListener('load', ajustarEscala);
-  window.addEventListener('resize', ajustarEscala);
-  window.addEventListener('orientationchange', ajustarEscala);
-
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', ajustarEscala);
-  }
-
-  new MutationObserver(ajustarEscala).observe(principal, {
-    attributes: true,
-    attributeFilter: ['class', 'hidden'],
-    subtree: true,
-    childList: true
-  });
-
-  ajustarEscala();
-  setTimeout(ajustarEscala, 500);
 })();
 </script>
 \n</body>
