@@ -84,11 +84,12 @@ function calcular() {
 
   if (!Number.isFinite(r)) return;
 
-  historico.textContent = a + ' ' + simbolo(operador) + ' ' + b + ' =';
+  historico.textContent = a + ' ' + simbolo(operador) + ' ' + b;
   atual = String(Number(r.toPrecision(12)));
   registrarConta(`${a} ${simbolo(operador)} ${b} = ${atual}`);
   resultadoCalculado = atual;
   visor.textContent = atual.replace('.', ',');
+  historico.textContent += ' =';
   anterior = null;
   operador = null;
   novoNumero = true;
