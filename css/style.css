@@ -1833,3 +1833,42 @@ main.calculadora {
   line-height: 1.2 !important;
   border-radius: 7px !important;
 }
+
+/* FORCA O SUPORTE A FICAR ESTREITO */
+main.calculadora .suporte-cliente {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+main.calculadora .suporte-cliente a {
+  display: table !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: max-content !important;
+  margin: 5px auto !important;
+  padding: 3px 8px !important;
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+
+/* SUPORTE NA LARGURA DA CALCULADORA, MAS BEM FININHO */
+main.calculadora .suporte-cliente {
+  display: block !important;
+  width: 100% !important;
+}
+
+main.calculadora .suporte-cliente a {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 3px 8px !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  text-align: center !important;
+}
