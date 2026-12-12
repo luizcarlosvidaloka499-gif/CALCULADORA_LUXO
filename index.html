@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>Luxury Calculator</title>
-<link rel="stylesheet" href="css/style.css?v=altura-universal3">
+<link rel="stylesheet" href="css/style.css?v=ajuste-automatico">
 </head>
 <body>
 
@@ -295,5 +295,53 @@ function abrirAbaVenda(id) {
   <script src="js/vendas.js"></script>
 <script src="js/efeitos.js"></script>
 
-</body>
+
+<script>
+/* ESCALA AUTOMATICA DA CALCULADORA */
+(() => {
+  const principal = document.querySelector('main.calculadora');
+  if (!principal) return;
+
+  let agendado = false;
+
+  function ajustarEscala() {
+    if (agendado) return;
+    agendado = true;
+
+    requestAnimationFrame(() => {
+      agendado = false;
+      principal.style.zoom = '1';
+
+      requestAnimationFrame(() => {
+        const altura = principal.getBoundingClientRect().height;
+        const tela = window.visualViewport
+          ? window.visualViewport.height
+          : window.innerHeight;
+        const topo = Math.max(0, principal.getBoundingClientRect().top);
+        const disponivel = tela - topo - 14;
+
+        if (altura > 0 && disponivel > 0) {
+          const escala = Math.min(1, disponivel / altura);
+          principal.style.zoom = String(Math.max(0.5, escala));
+        }
+      });
+    });
+  }
+
+  window.addEventListener('resize', ajustarEscala);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', ajustarEscala);
+  }
+
+  new MutationObserver(ajustarEscala).observe(principal, {
+    attributes: true,
+    attributeFilter: ['class'],
+    subtree: true,
+    childList: true
+  });
+
+  ajustarEscala();
+})();
+</script>
+\n</body>
 </html>
