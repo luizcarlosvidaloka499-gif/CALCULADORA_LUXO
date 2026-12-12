@@ -1,0 +1,9 @@
+{
+  "appId": "br.com.imperiodosbrasoes.calculadora",
+  "appName": "Calculadora Premium Império dos Brasões",
+  "webDir": "www",
+  "server": {
+    "url": "https://calculadora-luxo.onrender.com",
+    "cleartext": false
+  }
+}

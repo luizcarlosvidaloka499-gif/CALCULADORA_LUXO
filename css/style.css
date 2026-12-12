@@ -1675,10 +1675,12 @@ header p {
 
 /* SUPORTE AO CLIENTE - WHATSAPP */
 .suporte-cliente {
-  width: 100%;
+  display: inline-flex;
+  width: auto;
   box-sizing: border-box;
   text-align: center;
-  margin: 14px 0;
+  margin: 0;
+  vertical-align: middle;
 }
 
 .suporte-cliente a {

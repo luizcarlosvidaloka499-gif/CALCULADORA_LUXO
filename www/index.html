@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Luxury Calculator</title>
+<link rel="stylesheet" href="css/style.css?v=altura-universal3">
+</head>
+<body>
+
+<main class="calculadora">
+  <div class="coluna-calculadora">
+  <div class="calculadora-fundo">
+  <header>
+    <h1>IMPÉRIO DOS BRASÕES</h1>
+    <p>CALCULADORA PREMIUM</p>
+  </header>
+  <section class="personalizar-nome">
+    <button type="button" id="abrirPersonalizacao">🎨 PERSONALIZAR NOME</button>
+    <div id="painelPersonalizacao" hidden>
+      <label for="nomePersonalizado">✍️ SEU NOME OU TÍTULO</label>
+      <input id="nomePersonalizado" type="text" maxlength="32" placeholder="Digite seu nome">
+
+      <label for="corNome">🌈 COR DO NOME</label>
+      <select id="corNome">
+        <option value="dourado">Dourado original</option>
+        <option value="azul-neon">Azul neon</option>
+        <option value="verde-neon">Verde neon</option>
+        <option value="azul-celeste">Azul celeste</option>
+        <option value="amarelo">Amarelo canário</option>
+        <option value="pink">Pink</option>
+        <option value="rosa-neon">Rosa neon</option>
+        <option value="rosa-choque">Rosa choque</option>
+        <option value="roxo">Roxo neon</option>
+        <option value="branco">Branco</option>
+      </select>
+
+      <label for="fonteNome">🔤 TIPO DE FONTE</label>
+      <select id="fonteNome">
+        <option value="classica">Clássica</option>
+        <option value="moderna">Moderna</option>
+        <option value="elegante">Elegante</option>
+        <option value="impacto">Impacto</option>
+        <option value="tecnologica">Tecnológica</option>
+        <option value="arredondada">Arredondada</option>
+      </select>
+
+      <label for="efeitoNome">✨ MOVIMENTO DO NOME</label>
+      <select id="efeitoNome">
+        <option value="nenhum">Sem movimento</option>
+        <option value="brilho">Brilho neon</option>
+        <option value="pulsar">Pulsação</option>
+        <option value="flutuar">Flutuação</option>
+        <option value="piscar">Brilho suave</option>
+      </select>
+
+      <button type="button" id="restaurarNome">↩️ RESTAURAR ORIGINAL</button>
+    </div>
+  </section>
+
+  <section class="visor">
+    <div id="historico">Sua experiência premium</div>
+    <div id="resultado">0</div>
+  </section>
+
+  <section class="controles">
+    <button onclick="limpar()">AC</button>
+    <button onclick="apagar()">DEL</button>
+    <button onclick="porcentagem()">%</button>
+    <button onclick="operar('/')">÷</button>
+
+    <button onclick="numero('7')">7</button>
+    <button onclick="numero('8')">8</button>
+    <button onclick="numero('9')">9</button>
+    <button onclick="operar('*')">×</button>
+
+    <button onclick="numero('4')">4</button>
+    <button onclick="numero('5')">5</button>
+    <button onclick="numero('6')">6</button>
+    <button onclick="operar('-')">−</button>
+
+    <button onclick="numero('1')">1</button>
+    <button onclick="numero('2')">2</button>
+    <button onclick="numero('3')">3</button>
+    <button onclick="operar('+')">+</button>
+
+    <button onclick="numero('0')" class="zero">0</button>
+    <button onclick="numero('.')">,</button>
+    <button onclick="calcular()" class="igual">=</button>
+  </section>
+
+  <section class="tema-controles">
+    <label for="fotoTema">🖼️ FOTO DA CALCULADORA</label>
+    <input type="file" id="fotoTema" accept="image/*" hidden>
+    <button type="button" id="temaOriginal">✨ TEMA ORIGINAL</button>
+    <button type="button" id="abrirGaleria" aria-expanded="false">🎨 GALERIA DE TEMAS</button>
+    <div class="galeria-temas" id="galeriaTemas" hidden>
+      <button type="button" data-tema="azul">🌌 AZUL GALÁCTICO</button>
+      <button type="button" data-tema="roxo">💜 ROXO NEON</button>
+      <button type="button" data-tema="dourado">👑 DOURADO IMPERIAL</button>
+    </div>
+  </section>
+
+
+
+  </div>
+
+  <button type="button" id="botaoFerramentas" onclick="toggleFerramentas()">⚙️ FERRAMENTAS</button>
+  <button type="button" onclick="location.href='cadastro.html'">🏪 CRIAR MINHA LOJA VIRTUAL</button>
+  <button type="button" onclick="location.href='login.html'">🔐 FAZER LOGIN</button>
+
+  <div class="suporte-cliente">
+    <a href="https://wa.me/5538991551975?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20a%20Calculadora%20Premium%20Imp%C3%A9rio%20dos%20Bras%C3%B5es."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Falar com o suporte pelo WhatsApp">
+      💬 SUPORTE AO CLIENTE
+    </a>
+  </div>
+  </div>
+  <div id="painelFerramentas" hidden>
+    <header class="cabecalho-ferramentas">
+      <h1>FERRAMENTAS IMPERIAIS</h1>
+      <p>PAINEL PERSONALIZÁVEL</p>
+    </header>
+    <section class="personalizar-nome">
+      <button type="button" id="abrirPersonalizacaoFerramentas">🎨 PERSONALIZAR NOME DAS FERRAMENTAS</button>
+      <div id="painelPersonalizacaoFerramentas" hidden>
+        <label for="nomePersonalizadoFerramentas">✍️ SEU NOME OU TÍTULO</label>
+        <input id="nomePersonalizadoFerramentas" type="text" maxlength="32" placeholder="Digite o nome das ferramentas">
+        <label for="corNomeFerramentas">🌈 COR DO NOME</label>
+        <select id="corNomeFerramentas">
+          <option value="dourado">Dourado original</option>
+          <option value="azul-neon">Azul neon</option>
+          <option value="verde-neon">Verde neon</option>
+          <option value="azul-celeste">Azul celeste</option>
+          <option value="amarelo">Amarelo canário</option>
+          <option value="pink">Pink</option>
+          <option value="rosa-neon">Rosa neon</option>
+          <option value="rosa-choque">Rosa choque</option>
+          <option value="roxo">Roxo neon</option>
+          <option value="branco">Branco</option>
+        </select>
+        <label for="fonteNomeFerramentas">🔤 TIPO DE FONTE</label>
+        <select id="fonteNomeFerramentas">
+          <option value="classica">Clássica</option>
+          <option value="moderna">Moderna</option>
+          <option value="elegante">Elegante</option>
+          <option value="impacto">Impacto</option>
+          <option value="tecnologica">Tecnológica</option>
+          <option value="arredondada">Arredondada</option>
+        </select>
+        <label for="efeitoNomeFerramentas">✨ MOVIMENTO DO NOME</label>
+        <select id="efeitoNomeFerramentas">
+          <option value="nenhum">Sem movimento</option>
+          <option value="brilho">Brilho neon</option>
+          <option value="pulsar">Pulsação</option>
+          <option value="flutuar">Flutuação</option>
+          <option value="piscar">Brilho suave</option>
+        </select>
+        <button type="button" id="restaurarNomeFerramentas">↩️ RESTAURAR ORIGINAL</button>
+      </div>
+    </section>
+  <button type="button" id="voltarCalculadora" onclick="toggleFerramentas()">⬅️ VOLTAR À CALCULADORA</button>
+  <button type="button" onclick="location.href='painel.html'">🏪 MINHA VITRINE</button>
+
+  <section class="cientifica" id="cientifica">
+    <h2>👑 CALCULADORA CIENTÍFICA</h2>
+    <button onclick="cientifica('raiz')">√ RAIZ QUADRADA</button>
+    <button onclick="cientifica('quadrado')">x² AO QUADRADO</button>
+    <button onclick="cientifica('cubo')">x³ AO CUBO</button>
+    <button onclick="cientifica('inverso')">1/x INVERSO</button>
+  </section>
+
+
+  <section class="calculadora-vendas" id="calculadoraVendas">
+    <h2>🛍️ CALCULADORA DE VENDAS</h2>
+
+    <div class="vendas-menu">
+      <button type="button" onclick="abrirAbaVenda('abaPrecos')">💰<span>PREÇOS</span></button>
+      <button type="button" onclick="abrirAbaVenda('abaProdutos')">📦<span>MEUS PRODUTOS</span></button>
+      <button type="button" onclick="abrirAbaVenda('abaCarrinho')">🛒<span>CARRINHO</span></button>
+      <button type="button" onclick="abrirAbaVenda('abaFinalizar')">🧾<span>FINALIZAR</span></button>
+    </div>
+
+    <div class="vendas-aba" id="abaPrecos" hidden>
+    <label>Preço de cada produto (R$)</label>
+    <input id="vPreco" type="number" min="0" step="0.01" placeholder="Ex.: 50,00">
+    <label>Quantidade</label>
+    <input id="vQuantidade" type="number" min="1" step="1" placeholder="Ex.: 2">
+    <label>Custo de cada produto (R$)</label>
+    <input id="vCusto" type="number" min="0" step="0.01" placeholder="Ex.: 25,00">
+    <label>Desconto (%)</label>
+    <input id="vDesconto" type="number" min="0" max="100" step="0.01" placeholder="Ex.: 10">
+    <label>Comissão (%)</label>
+    <input id="vComissao" type="number" min="0" step="0.01" placeholder="Ex.: 5">
+    <button type="button" onclick="calcularVenda()">👑 CALCULAR VENDA</button>
+    <button type="button" onclick="limparVenda()">🧹 LIMPAR</button>
+    <div id="vResultado" style="display:none">
+      <p>Total da venda: <strong id="vTotal"></strong></p>
+      <p>Lucro estimado: <strong id="vLucro"></strong></p>
+      <p>Comissão: <strong id="vValorComissao"></strong></p>
+    </div>
+    </div>
+
+    <div class="vendas-aba" id="abaProdutos" hidden>
+    <div id="cadastroProdutos">
+      <h3>📦 MEUS PRODUTOS</h3>
+      <label>Nome do produto</label>
+      <input id="pNome" type="text" placeholder="Ex.: Perfume">
+      <label>Preço de venda (R$)</label>
+      <input id="pPreco" type="number" min="0" step="0.01" placeholder="Ex.: 80">
+      <label>Custo do produto (R$)</label>
+      <input id="pCusto" type="number" min="0" step="0.01" placeholder="Ex.: 35">
+      <button type="button" onclick="cadastrarProduto()">💾 SALVAR PRODUTO</button>
+      <label>Selecionar produto cadastrado</label>
+      <select id="produtoSalvo">
+        <option value="">Escolha um produto</option>
+      </select>
+      <button type="button" onclick="usarProduto()">📋 USAR NA VENDA</button>
+    </div>
+    </div>
+
+    <div class="vendas-aba" id="abaCarrinho" hidden>
+    <div id="carrinhoImperial">
+      <h3>🛒 CARRINHO DE COMPRAS</h3>
+      <label>Quantidade do produto</label>
+      <input id="quantidadeCarrinho" type="number" min="1" step="1" value="1">
+      <button type="button" onclick="adicionarCarrinho()">➕ ADICIONAR AO CARRINHO</button>
+      <ul id="listaCarrinho"></ul>
+      <div id="resumoCarrinho">
+        <p>Total da compra: <strong id="totalCarrinho">R$ 0,00</strong></p>
+        <p>Custo total: <strong id="custoCarrinho">R$ 0,00</strong></p>
+        <p>Lucro estimado: <strong id="lucroCarrinho">R$ 0,00</strong></p>
+      </div>
+    </div>
+    </div>
+
+    <div class="vendas-aba" id="abaFinalizar" hidden>
+      <button type="button" onclick="finalizarCompra()">👑 FINALIZAR COMPRA</button>
+      <div id="resumoPedido" hidden>
+        <h3>🧾 RESUMO DO PEDIDO</h3>
+        <ul id="itensPedido"></ul>
+        <p>Total do pedido: <strong id="totalPedido">R$ 0,00</strong></p>
+      </div>
+      <button type="button" onclick="limparCarrinho()">🗑️ ESVAZIAR CARRINHO</button>
+    </div>
+  </section>
+
+  <section class="historico-contas">
+    <button type="button" id="abrirHistorico">📋 HISTÓRICO DE CÁLCULOS</button>
+    <div id="painelHistorico" hidden>
+      <button type="button" id="limparHistorico">🗑️ LIMPAR HISTÓRICO</button>
+      <ol id="listaContas"></ol>
+    </div>
+  </section>
+
+  <section class="voz">
+    <button onclick="testarVoz()">🔔 TESTAR VOZ</button>
+    <button type="button" id="escolherMusica">🎵 ESCOLHER MÚSICA</button>
+    <input type="file" id="arquivoMusica" accept="audio/*" hidden>
+    <audio id="playerMusica" controls style="width:100%;"></audio>
+    <input type="range" id="volumeMusica" min="0" max="1" step="0.05" value="0.25">
+    <button onclick="falarResultado()">🔊 OUVIR RESULTADO</button>
+    <button onclick="ouvirComando()">🎙️ FALAR UMA CONTA</button>
+  </section>
+  <section class="tema-controles">
+    <label for="fotoTemaFerramentas">🖼️ FOTO DAS FERRAMENTAS</label>
+    <input type="file" id="fotoTemaFerramentas" accept="image/*" hidden>
+    <button type="button" id="temaOriginalFerramentas">✨ TEMA ORIGINAL</button>
+    <button type="button" id="abrirGaleriaFerramentas" aria-expanded="false">🎨 GALERIA DE TEMAS</button>
+    <div class="galeria-temas" id="galeriaTemasFerramentas" hidden>
+      <button type="button" data-tema-ferramentas="azul">🌌 AZUL GALÁCTICO</button>
+      <button type="button" data-tema-ferramentas="roxo">💜 ROXO NEON</button>
+      <button type="button" data-tema-ferramentas="dourado">👑 DOURADO IMPERIAL</button>
+    </div>
+  </section>
+
+
+  </div>
+
+</main>
+
+<script>
+function abrirAbaVenda(id) {
+  document.querySelectorAll('#calculadoraVendas .vendas-aba').forEach(aba => {
+    aba.hidden = aba.id !== id;
+  });
+}
+</script>
+<script src="js/calculadora.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/nome.js"></script>
+<script src="js/musica.js"></script>
+  <script src="js/vendas.js"></script>
+<script src="js/efeitos.js"></script>
+
+</body>
+</html>
