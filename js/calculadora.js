@@ -142,12 +142,20 @@ function falarResultado() {
 
 function ouvirComando() {
   const Reconhecimento = window.SpeechRecognition || window.webkitSpeechRecognition;
+
   if (!Reconhecimento) {
-    historico.textContent = 'Reconhecimento de voz indisponível';
+    historico.textContent = 'Reconhecimento de voz indisponível neste navegador';
     return;
   }
 
-  const reconhecimento = new Reconhecimento();
+  let reconhecimento;
+  try {
+    reconhecimento = new Reconhecimento();
+  } catch (erro) {
+    historico.textContent = 'Não foi possível iniciar o reconhecimento de voz';
+    return;
+  }
+
   reconhecimento.lang = 'pt-BR';
   historico.textContent = 'Estou ouvindo...';
 
@@ -155,8 +163,10 @@ function ouvirComando() {
 
   reconhecimento.onresult = function(event) {
     recebeuResultado = true;
+
     const fala = event.results[0][0].transcript.toLowerCase();
     historico.textContent = 'Ouvi: ' + fala;
+
     const numeros = fala.match(/\d+(?:[.,]\d+)?/g);
 
     if (!numeros || numeros.length < 2) {
@@ -166,22 +176,34 @@ function ouvirComando() {
 
     const a = Number(numeros[0].replace(',', '.'));
     const b = Number(numeros[1].replace(',', '.'));
+    let op;
     let r;
 
-    if (fala.includes('mais')) r = a + b;
-    else if (fala.includes('menos')) r = a - b;
-    else if (fala.includes('vezes')) r = a * b;
-    else if (fala.includes('dividido')) r = b === 0 ? NaN : a / b;
-    else {
+    if (fala.includes('mais')) {
+      op = '+';
+      r = a + b;
+    } else if (fala.includes('menos')) {
+      op = '-';
+      r = a - b;
+    } else if (fala.includes('vezes')) {
+      op = '*';
+      r = a * b;
+    } else if (fala.includes('dividido')) {
+      op = '/';
+      r = b === 0 ? NaN : a / b;
+    } else {
       historico.textContent = 'Operação não reconhecida';
       return;
     }
 
-    if (!Number.isFinite(r)) return;
+    if (!Number.isFinite(r)) {
+      historico.textContent = 'Não foi possível calcular essa conta';
+      return;
+    }
 
-    historico.textContent = a + ' ' + simbolo(fala.includes('vezes') ? '*' : fala.includes('menos') ? '-' : fala.includes('dividido') ? '/' : '+') + ' ' + b + ' =';
     atual = String(Number(r.toPrecision(12)));
-  registrarConta(`${a} ${simbolo(operador)} ${b} = ${atual}`);
+    historico.textContent = a + ' ' + simbolo(op) + ' ' + b + ' =';
+    registrarConta(a + ' ' + simbolo(op) + ' ' + b + ' = ' + atual);
     resultadoCalculado = atual;
     anterior = null;
     operador = null;
@@ -190,15 +212,25 @@ function ouvirComando() {
     falarResultado();
   };
 
+  reconhecimento.onnomatch = function() {
+    historico.textContent = 'Não consegui entender a conta. Tente novamente.';
+  };
+
   reconhecimento.onend = function() {
-    if (!recebeuResultado) historico.textContent = 'Não recebi a fala. Tente novamente.';
+    if (!recebeuResultado && historico.textContent === 'Estou ouvindo...') {
+      historico.textContent = 'Não recebi a fala. Tente novamente.';
+    }
   };
 
   reconhecimento.onerror = function(event) {
     historico.textContent = 'Erro no microfone: ' + event.error;
   };
 
-  reconhecimento.start();
+  try {
+    reconhecimento.start();
+  } catch (erro) {
+    historico.textContent = 'Não foi possível iniciar o microfone';
+  }
 }
 
 function cientifica(tipo) {
@@ -261,14 +293,35 @@ historico.textContent = 'Sua experiência premium';
 
 
 function testarVoz() {
-  const fala = new SpeechSynthesisUtterance('Teste de voz. Um, dois, três.');
-  fala.lang = 'pt-BR';
-  fala.volume = 1;
-  fala.rate = 0.9;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(fala);
-}
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    historico.textContent = 'Áudio de voz não disponível neste navegador';
+    return;
+  }
 
+  try {
+    const fala = new SpeechSynthesisUtterance('Teste de voz. Um, dois, três.');
+    fala.lang = 'pt-BR';
+    fala.volume = 1;
+    fala.rate = 0.9;
+
+    fala.onstart = function() {
+      historico.textContent = 'Teste de áudio em andamento...';
+    };
+
+    fala.onend = function() {
+      historico.textContent = 'Teste de áudio concluído';
+    };
+
+    fala.onerror = function(event) {
+      historico.textContent = 'Erro no áudio: ' + event.error;
+    };
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(fala);
+  } catch (erro) {
+    historico.textContent = 'Não foi possível reproduzir o teste de áudio';
+  }
+}
 
 const abrirHistorico = document.getElementById('abrirHistorico');
 const painelHistorico = document.getElementById('painelHistorico');
